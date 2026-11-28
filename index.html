@@ -20,6 +20,7 @@
   </script>
   <style>
     :root {
+      --tile-w: 240px;
       --bg: #fff;
       --text: #494e52;
       --heading: #313539;
@@ -223,7 +224,6 @@
     .proj-btn:hover:not(:disabled) { color: var(--link); }
     .proj-btn:disabled { opacity: .35; cursor: default; }
     .proj-track {
-      --tile-w: 240px;
       display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
       padding: 2px 2px 14px; outline: none;
       scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
@@ -249,6 +249,24 @@
     .read-more { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--link); }
     .read-more i { font-size: 11px; margin-left: 3px; }
     a.proj:hover .read-more { color: var(--link-hover); text-decoration: underline; }
+    /* ---------- Outside work ---------- */
+    .channel { display: flex; gap: 18px; align-items: flex-start; }
+    .channel-avatar { flex: 0 0 80px; width: 80px; height: 80px; border-radius: 50%; }
+    .channel-text { flex: 1; }
+    .channel-text p { margin: 2px 0 6px; }
+    .channel-handle { color: var(--muted); }
+    .channel-topics { list-style: none; padding: 0; margin: 0 0 12px; }
+    .channel-topics li { display: flex; gap: 10px; margin-bottom: 4px; }
+    .channel-topics i { width: 18px; text-align: center; color: var(--muted); padding-top: 5px; font-size: 14px; }
+    .channel-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 14px; color: var(--heading); font-size: 15px; }
+    .channel-btn i { color: #ff0033; }
+    .channel-btn:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+    .vid-grid { display: grid; grid-template-columns: repeat(auto-fill, var(--tile-w, 240px)); gap: 14px; margin-top: 18px; }
+    .vid { display: block; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--panel); color: var(--text); transition: box-shadow .2s, transform .2s; }
+    .vid:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); text-decoration: none; color: var(--text); }
+    .vid img { display: block; width: 100%; height: auto; aspect-ratio: 416 / 232; object-fit: cover; }
+    .vid span { display: block; padding: 8px 12px 10px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--heading); }
+    @media (max-width: 600px) { .channel { flex-direction: column; align-items: center; text-align: left; } }
   </style>
 </head>
 <body>
@@ -263,6 +281,7 @@
       <a href="#publications">Publications</a>
       <a href="#awards">Awards</a>
       <a href="#projects">Projects</a>
+      <a href="#fun">Outside work</a>
       <a href="JaySuthar_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
     <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
@@ -282,6 +301,7 @@
         <li><i class="fa-solid fa-graduation-cap"></i><a href="https://scholar.google.com/citations?user=Jdb_yR4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
         <li><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/jaysde/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><i class="fa-brands fa-github"></i><a href="https://github.com/jaysde" target="_blank" rel="noopener">GitHub</a></li>
+        <li><i class="fa-brands fa-youtube"></i><a href="https://www.youtube.com/@BuzzyCorner" target="_blank" rel="noopener">BuzzyCorner</a></li>
         <li><i class="fa-solid fa-file-lines"></i><a href="JaySuthar_CV.pdf" target="_blank" rel="noopener">CV</a></li>
       </ul>
     </div>
@@ -305,6 +325,10 @@
         <a href="https://bvmengineering.ac.in/" target="_blank" rel="noopener">Birla Vishvakarma Mahavidyalaya (BVM)</a>,
         where I was advised by Dr. Mehfuza S. Holia. My undergraduate research on computer vision, deep learning, and
         machine learning for antenna design led to two journal papers and an <b>Indian patent (No. 503842)</b>.
+      </p>
+      <p>
+        Outside work, I run <a href="https://www.youtube.com/@BuzzyCorner" target="_blank" rel="noopener">BuzzyCorner</a>, a YouTube channel where I explain
+        AI, the companies building it, and new science in plain language.
       </p>
     </section>
 
@@ -589,6 +613,38 @@
       </div>
     </section>
 
+
+    <section id="fun">
+      <h2 class="section-title">Outside work</h2>
+      <div class="channel">
+        <img class="channel-avatar" src="images/fun/buzzycorner-avatar.png" alt="BuzzyCorner logo" width="80" height="80">
+        <div class="channel-text">
+          <b>BuzzyCorner</b> <span class="channel-handle">· YouTube</span>
+          <p>Animated explainers I make for fun, on three themes:</p>
+          <ul class="channel-topics">
+            <li><i class="fa-solid fa-robot"></i><span><b>AI &amp; technology:</b> artificial intelligence, tech giants and where technology is heading</span></li>
+            <li><i class="fa-solid fa-briefcase"></i><span><b>Business stories:</b> founders, billion-dollar companies, successes and failures</span></li>
+            <li><i class="fa-solid fa-flask"></i><span><b>Science &amp; discoveries:</b> breakthroughs, mysteries and fascinating facts</span></li>
+          </ul>
+          <a class="channel-btn" href="https://www.youtube.com/@BuzzyCorner" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Visit the channel</a>
+        </div>
+      </div>
+      <div class="vid-grid">
+          <a class="vid" href="https://www.youtube.com/@BuzzyCorner/videos" target="_blank" rel="noopener">
+            <img src="images/fun/meta-ai.webp" alt="Thumbnail: Meta Spent Billions on AI Geniuses. Did It Work?" loading="lazy" width="416" height="232">
+            <span>Meta Spent Billions on AI Geniuses. Did It Work?</span>
+          </a>
+          <a class="vid" href="https://www.youtube.com/@BuzzyCorner/videos" target="_blank" rel="noopener">
+            <img src="images/fun/anthropic-ipo.webp" alt="Thumbnail: Anthropic IPO Explained: Is It Worth $2 Trillion?" loading="lazy" width="416" height="232">
+            <span>Anthropic IPO Explained: Is It Worth $2 Trillion?</span>
+          </a>
+          <a class="vid" href="https://www.youtube.com/@BuzzyCorner/videos" target="_blank" rel="noopener">
+            <img src="images/fun/ai-bubble.webp" alt="Thumbnail: Is the AI Bubble About to Pop?" loading="lazy" width="416" height="232">
+            <span>Is the AI Bubble About to Pop?</span>
+          </a>
+      </div>
+    </section>
+
   </main>
 </div>
 
@@ -613,7 +669,7 @@
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['about', 'news', 'experience', 'publications', 'awards', 'projects'].forEach(function (id) {
+  ['about', 'news', 'experience', 'publications', 'awards', 'projects', 'fun'].forEach(function (id) {
     var el = document.getElementById(id); if (el) obs.observe(el);
   });
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -669,7 +725,7 @@
     // Match project tiles to the width of the work-experience diagram tiles
     function sync() {
       var d = document.querySelector('.diagram');
-      if (d && d.offsetWidth) track.style.setProperty('--tile-w', d.offsetWidth + 'px');
+      if (d && d.offsetWidth) document.documentElement.style.setProperty('--tile-w', d.offsetWidth + 'px');
       update();
     }
     function update() {
