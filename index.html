@@ -105,7 +105,7 @@
     .author-urls a:hover { color: var(--link); }
 
     /* ---------- Main ---------- */
-    .main { max-width: 820px; }
+    .main { max-width: 820px; min-width: 0; }
     .main h1 { font-size: 26px; margin: 0 0 14px; }
     section { scroll-margin-top: 80px; }
     section + section { margin-top: 42px; }
@@ -167,15 +167,12 @@
     .awards li:last-child { border-bottom: 0; }
     .awards .yr { color: var(--muted); font-size: 14.5px; }
     .awards .desc { color: var(--muted); font-size: 15px; }
-    .skills { display: grid; grid-template-columns: 190px 1fr; gap: 8px 18px; margin: 0; }
-    .skills dt { font-weight: 600; color: var(--heading); }
-    .skills dd { margin: 0; }
 
     footer { border-top: 1px solid var(--border-strong); color: var(--muted); font-size: 14px; text-align: center; padding: 22px; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 24px; }
       .sidebar { position: static; display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; }
       .avatar { max-width: 110px; }
       .author-name { margin-top: 0; }
@@ -194,8 +191,6 @@
       .item.with-logo { flex-direction: row; }
       .logo { flex-basis: 44px; height: 44px; font-size: 13px; }
       .news li { grid-template-columns: 1fr; gap: 0; }
-      .skills { grid-template-columns: 1fr; gap: 2px; }
-      .skills dd { margin-bottom: 10px; }
     }
     /* ---------- Work diagrams ---------- */
     .diagrams { margin-top: 14px; }
@@ -220,6 +215,37 @@
     .lb-btns button:hover { color: var(--link); }
     .lb-btns button:disabled { opacity: .35; cursor: default; }
     @media (max-width: 600px) { .lb-body { flex-direction: column-reverse; } .lb-btns { align-self: flex-end; } }
+    /* ---------- Projects ---------- */
+    .proj-head { display: flex; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border-strong); margin-bottom: 16px; }
+    .proj-head .section-title { flex: 1; border: 0; margin: 0; }
+    .proj-nav { display: flex; gap: 6px; padding-bottom: 6px; }
+    .proj-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--muted); cursor: pointer; }
+    .proj-btn:hover:not(:disabled) { color: var(--link); }
+    .proj-btn:disabled { opacity: .35; cursor: default; }
+    .proj-track {
+      --tile-w: 240px;
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 2px 2px 14px; outline: none;
+      scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+    }
+    .proj { flex: 0 0 var(--tile-w); scroll-snap-align: start; display: flex; flex-direction: column;
+      border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--panel); transition: box-shadow .2s, transform .2s; }
+    .proj:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
+    .proj-cover { --c: #4f46e5; position: relative; aspect-ratio: 1586 / 992; background: #f4f6fb; border-top: 5px solid var(--c);
+      border-bottom: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; color: var(--c); }
+    .proj-cover.orange { --c: #e0602a; } .proj-cover.indigo { --c: #4f46e5; } .proj-cover.teal { --c: #0f9488; }
+    .proj-cover i { font-size: 40px; }
+    .proj-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .proj-kicker { position: absolute; top: 8px; left: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+    .proj-stat { position: absolute; bottom: 8px; left: 10px; font-size: 12px; font-weight: 600; color: #1e293b; background: #fff; border: 1px solid #e3e6e8; border-radius: 999px; padding: 1px 9px; }
+    html.dark .proj-cover { background: #262b31; } html.dark .proj-stat { background: #1c1f22; color: #e6e9ec; border-color: #353b41; }
+    .proj-body { padding: 10px 12px 12px; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; flex: 1; }
+    .proj-body b { margin-bottom: 3px; }
+    .proj-body p { margin: 0 0 10px; color: var(--muted); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--thumb); color: var(--venue); }
+    .proj-links { margin-top: 8px; font-size: 13.5px; display: flex; gap: 12px; }
+    .proj-links a::before { content: "\2197\00a0"; }
   </style>
 </head>
 <body>
@@ -233,6 +259,7 @@
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Awards</a>
+      <a href="#projects">Projects</a>
       <a href="JaySuthar_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
     <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
@@ -482,15 +509,81 @@
       </ul>
     </section>
 
-    <section id="skills">
-      <h2 class="section-title">Skills</h2>
-      <dl class="skills">
-        <dt>Programming</dt><dd>Python, C++, SQL, R</dd>
-        <dt>Deep Learning &amp; ML</dt><dd>PyTorch, TensorFlow, Hugging Face Transformers, scikit-learn, XGBoost, OpenCV</dd>
-        <dt>Models &amp; Methods</dt><dd>Transformers and multi-task learning; retrieval-augmented generation (dense + BM25 retrieval, cross-encoder reranking); CNNs and MobileNetV2 + LSTM models for images and video; gradient-boosted trees</dd>
-        <dt>Experimentation</dt><dd>A/B test design and analysis; hypothesis testing (two-proportion <i>z</i>-tests, Kolmogorov–Smirnov tests); distribution-shift detection (PSI); benchmark construction with human validation (Recall@K, ROUGE-L, BERTScore)</dd>
-        <dt>Computing</dt><dd>Linux, Git, Docker, AWS (SageMaker), MLflow, ONNX Runtime</dd>
-      </dl>
+    <section id="projects">
+      <div class="proj-head">
+        <h2 class="section-title">Projects</h2>
+        <div class="proj-nav">
+          <button class="proj-btn" data-dir="-1" aria-label="Scroll projects left"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="proj-btn" data-dir="1" aria-label="Scroll projects right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="proj-track" id="projTrack" tabindex="0" aria-label="Projects, scroll horizontally">
+        <article class="proj">
+          <div class="proj-cover orange">
+            <span class="proj-kicker">Research · BVM</span>
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span class="proj-stat">18 vs ~40 simulations</span>
+          </div>
+          <div class="proj-body">
+            <b>ML surrogate for antenna design</b>
+            <p>Treated X-band patch antenna layouts as images and trained a CNN to predict the full S<sub>11</sub> response (0.60 dB mean error), then used Bayesian optimization to hit the target spec in about 18 full-wave simulations.</p>
+            <div class="tags"><span class="tag">CNN</span><span class="tag">Bayesian optimization</span><span class="tag">EM simulation</span></div>
+            <div class="proj-links"><a href="https://drive.google.com/file/d/1BIy8O-IlBj6S79oKB_dJ6L7N1zV1xwYj/view?usp=sharing" target="_blank" rel="noopener">Thesis</a></div>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-cover indigo">
+            <span class="proj-kicker">Research · First-author paper</span>
+            <i class="fa-solid fa-hands"></i>
+            <span class="proj-stat">~85% on video signs</span>
+          </div>
+          <div class="proj-body">
+            <b>Indian Sign Language recognition</b>
+            <p>Camera-only recognition: skin segmentation and a CNN for 36 static signs, then frame differences with MobileNetV2 + LSTM on a self-recorded 12-word video dataset.</p>
+            <div class="tags"><span class="tag">OpenCV</span><span class="tag">MobileNetV2</span><span class="tag">LSTM</span></div>
+            <div class="proj-links"><a href="https://drive.google.com/file/d/1Rk7C1XaPVRDo0cL4GR349sycxI1GyelU/view?usp=sharing" target="_blank" rel="noopener">Paper</a></div>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-cover teal">
+            <span class="proj-kicker">Hardware · Granted patent</span>
+            <i class="fa-solid fa-toggle-on"></i>
+            <span class="proj-stat">Patent No. 503842</span>
+          </div>
+          <div class="proj-body">
+            <b>Touch-free virtual switch</b>
+            <p>A wall switch you can work three ways: a finger gesture into a marked zone (microwave + ultrasonic sensing), a nearby phone over infrared, or any phone over Wi-Fi. Funded by the Government of Gujarat (SSIP).</p>
+            <div class="tags"><span class="tag">Sensing</span><span class="tag">Microcontroller</span><span class="tag">IR / Wi-Fi</span></div>
+            <div class="proj-links"><a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=IN320778200" target="_blank" rel="noopener">Patent</a><a href="https://drive.google.com/file/d/1Z7kQRslFDfRBlY8wlyFXgpvKdh5PM438/view?usp=sharing" target="_blank" rel="noopener">Paper</a></div>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-cover indigo">
+            <span class="proj-kicker">LLMs · Evaluation</span>
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <span class="proj-stat">Recall@5 0.61 → 0.78</span>
+          </div>
+          <div class="proj-body">
+            <b>RAG evaluation benchmark</b>
+            <p>A 500-query benchmark with human validation to measure retrieval quality and answer faithfulness, used to move from dense-only search to hybrid retrieval with cross-encoder reranking.</p>
+            <div class="tags"><span class="tag">Recall@K</span><span class="tag">ROUGE-L</span><span class="tag">BERTScore</span></div>
+            
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-cover orange">
+            <span class="proj-kicker">MLOps · Monitoring</span>
+            <i class="fa-solid fa-chart-line"></i>
+            <span class="proj-stat">PSI + KS tests</span>
+          </div>
+          <div class="proj-body">
+            <b>Drift monitoring and safe retraining</b>
+            <p>Distribution-shift checks on features and predictions that trigger retraining only after cooldown and label checks, with offline evaluation and human-approved rollout.</p>
+            <div class="tags"><span class="tag">PSI</span><span class="tag">Kolmogorov–Smirnov</span><span class="tag">MLflow</span></div>
+            
+          </div>
+        </article>
+      </div>
     </section>
 
   </main>
@@ -517,7 +610,7 @@
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['about', 'news', 'experience', 'publications', 'awards'].forEach(function (id) {
+  ['about', 'news', 'experience', 'publications', 'awards', 'projects'].forEach(function (id) {
     var el = document.getElementById(id); if (el) obs.observe(el);
   });
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -564,6 +657,37 @@
       if (e.key === 'ArrowLeft' && idx > 0) show(idx - 1);
       if (e.key === 'ArrowRight' && idx < group.length - 1) show(idx + 1);
     });
+  })();
+</script>
+<script>
+  (function () {
+    var track = document.getElementById('projTrack'); if (!track) return;
+    var btns = document.querySelectorAll('.proj-btn');
+    // Match project tiles to the width of the work-experience diagram tiles
+    function sync() {
+      var d = document.querySelector('.diagram');
+      if (d && d.offsetWidth) track.style.setProperty('--tile-w', d.offsetWidth + 'px');
+      update();
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tile = track.querySelector('.proj');
+        track.scrollBy({ left: (+b.dataset.dir) * (tile.offsetWidth + 14), behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); btns[1].click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); btns[0].click(); }
+    });
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    sync();
   })();
 </script>
 </body>
