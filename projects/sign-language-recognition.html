@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Sign Language recognition · Jay</title>
+  <meta name="description" content="A camera-only system that recognizes Indian Sign Language, from single hand shapes to short signed words in video.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="indigo">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-icon"><i class="fa-solid fa-hands"></i></div>
+    <div>
+      <div class="kicker">Research · First-author paper</div>
+      <h1>Indian Sign Language recognition</h1>
+      <p>A camera-only system that recognizes Indian Sign Language, from single hand shapes to short signed words in video.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>36</b><span>static signs recognized</span></div>
+    <div class="stat"><b>73.6%</b><span>accuracy on static signs</span></div>
+    <div class="stat"><b>~85%</b><span>accuracy on a 12-word video dataset</span></div>
+  </div>
+
+  <h2>At a glance</h2>
+  <dl class="meta">
+    <dt>Role</dt><dd>Project lead and first author</dd>
+    <dt>When</dt><dd>BVM Engineering College, 2018 – 2020</dd>
+    <dt>Paper</dt><dd><i>Sign Language Recognition for Static and Dynamic Gestures</i>, Global Journal of Computer Science and Technology (GJCST-D), vol. 21, no. 2, 2021</dd>
+    <dt>Co-authors</dt><dd>Devansh Parikh, Tanya Sharma, Avi Patel</dd>
+  </dl>
+
+  <h2>The goal</h2>
+  <p>Recognize Indian Sign Language using only an ordinary camera, with no gloves or special sensors, so the system is cheap and easy to use.</p>
+
+  <h2>Static signs</h2>
+  <ul><li>Built a pipeline that segments the skin region and classifies the hand with a <b>CNN</b>, covering <b>36 static signs</b> at <b>73.6%</b> accuracy.</li><li>Added a <b>25-frame majority vote</b> so the prediction stays stable instead of flickering between signs.</li></ul>
+
+  <h2>Signed words in video</h2>
+  <ul><li>Recorded a new <b>12-word video dataset</b>.</li><li>Switched the input to <b>frame differences</b>, so skin-colored backgrounds drop out and only the motion remains.</li><li>Trained a <b>MobileNetV2 + LSTM</b> model on these sequences, reaching about <b>85%</b> accuracy.</li></ul>
+
+
+  <h2>Tools &amp; methods</h2>
+  <div class="tags"><span class="tag">Computer vision</span><span class="tag">OpenCV</span><span class="tag">CNN</span><span class="tag">MobileNetV2</span><span class="tag">LSTM</span></div>
+
+  <h2>Links</h2>
+  <div class="links"><a class="btn" href="https://drive.google.com/file/d/1Rk7C1XaPVRDo0cL4GR349sycxI1GyelU/view?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>Read the paper</a></div>
+
+</main>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+</script>
+</body>
+</html>

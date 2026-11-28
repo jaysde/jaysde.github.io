@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift monitoring and safe retraining · Jay</title>
+  <meta name="description" content="Noticing when the data a model sees starts to change, and retraining safely without letting an unchecked model reach production.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="orange">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-icon"><i class="fa-solid fa-chart-line"></i></div>
+    <div>
+      <div class="kicker">MLOps · State Farm &amp; T-Mobile</div>
+      <h1>Drift monitoring and safe retraining</h1>
+      <p>Noticing when the data a model sees starts to change, and retraining safely without letting an unchecked model reach production.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>PSI + KS</b><span>statistical drift tests</span></div>
+    <div class="stat"><b>Delayed labels</b><span>retraining that waits for enough feedback</span></div>
+    <div class="stat"><b>Human approval</b><span>required before full rollout</span></div>
+  </div>
+
+  <h2>At a glance</h2>
+  <dl class="meta">
+    <dt>Where</dt><dd>State Farm (Jul 2025 – Present) and T-Mobile (Jun 2020 – Jul 2022)</dd>
+    <dt>Role</dt><dd>Machine Learning Engineer; Software Engineer</dd>
+  </dl>
+
+  <h2>Why it matters</h2>
+  <p>A model trained on last year's data slowly gets worse as customer behavior changes. Monitoring the inputs and predictions catches this early, before accuracy visibly drops.</p>
+
+  <h2>At State Farm</h2>
+  <ul><li>Added <b>PSI-based distribution-shift monitoring</b> to the claims model.</li><li>Built <b>automated retraining</b> that works under <b>delayed label feedback</b>, since true outcomes for claims can take a long time to arrive.</li></ul>
+
+  <h2>At T-Mobile</h2>
+  <ul><li>Added drift monitoring with <b>PSI</b> and <b>Kolmogorov–Smirnov</b> tests to flag shifts in subscriber behavior and trigger retraining of the plan-recommendation model.</li></ul>
+
+
+  <h2>System diagrams</h2>
+  <div class="figs">
+    <figure><a href="../images/work/drift_monitoring_and_governed_rollout.webp" target="_blank" rel="noopener"><img src="../images/work/drift_monitoring_and_governed_rollout.webp" alt="From drift detection to governed release: system diagram" loading="lazy" width="1586" height="992"></a><figcaption><b>From drift detection to governed release</b>Sustained drift can start retraining, but a candidate must pass offline checks, shadow replay, staged canaries and a human sign-off.</figcaption></figure>
+    <figure><a href="../images/work/a_b_experiment_and_model_feedback_flow.webp" target="_blank" rel="noopener"><img src="../images/work/a_b_experiment_and_model_feedback_flow.webp" alt="A/B experiment and model feedback: system diagram" loading="lazy" width="1586" height="992"></a><figcaption><b>A/B experiment and model feedback</b>Live A/B results feed drift checks, retraining, offline evaluation and a human-approved release.</figcaption></figure>
+  </div>
+
+  <h2>Tools &amp; methods</h2>
+  <div class="tags"><span class="tag">PSI</span><span class="tag">Kolmogorov–Smirnov</span><span class="tag">Automated retraining</span><span class="tag">MLflow</span><span class="tag">AWS SageMaker</span></div>
+
+</main>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+</script>
+</body>
+</html>

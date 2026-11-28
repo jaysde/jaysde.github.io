@@ -244,8 +244,11 @@
     .proj-body p { margin: 0 0 10px; color: var(--muted); flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--thumb); color: var(--venue); }
-    .proj-links { margin-top: 8px; font-size: 13.5px; display: flex; gap: 12px; }
-    .proj-links a::before { content: "\2197\00a0"; }
+    a.proj { color: inherit; text-decoration: none; }
+    a.proj:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .read-more { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--link); }
+    .read-more i { font-size: 11px; margin-left: 3px; }
+    a.proj:hover .read-more { color: var(--link-hover); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -518,7 +521,7 @@
         </div>
       </div>
       <div class="proj-track" id="projTrack" tabindex="0" aria-label="Projects, scroll horizontally">
-        <article class="proj">
+        <a class="proj" href="projects/antenna-surrogate.html" target="_blank" rel="noopener">
           <div class="proj-cover orange">
             <span class="proj-kicker">Research · BVM</span>
             <i class="fa-solid fa-tower-broadcast"></i>
@@ -528,10 +531,10 @@
             <b>ML surrogate for antenna design</b>
             <p>Treated X-band patch antenna layouts as images and trained a CNN to predict the full S<sub>11</sub> response (0.60 dB mean error), then used Bayesian optimization to hit the target spec in about 18 full-wave simulations.</p>
             <div class="tags"><span class="tag">CNN</span><span class="tag">Bayesian optimization</span><span class="tag">EM simulation</span></div>
-            <div class="proj-links"><a href="https://drive.google.com/file/d/1BIy8O-IlBj6S79oKB_dJ6L7N1zV1xwYj/view?usp=sharing" target="_blank" rel="noopener">Thesis</a></div>
+            <span class="read-more">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-        </article>
-        <article class="proj">
+        </a>
+        <a class="proj" href="projects/sign-language-recognition.html" target="_blank" rel="noopener">
           <div class="proj-cover indigo">
             <span class="proj-kicker">Research · First-author paper</span>
             <i class="fa-solid fa-hands"></i>
@@ -541,10 +544,10 @@
             <b>Indian Sign Language recognition</b>
             <p>Camera-only recognition: skin segmentation and a CNN for 36 static signs, then frame differences with MobileNetV2 + LSTM on a self-recorded 12-word video dataset.</p>
             <div class="tags"><span class="tag">OpenCV</span><span class="tag">MobileNetV2</span><span class="tag">LSTM</span></div>
-            <div class="proj-links"><a href="https://drive.google.com/file/d/1Rk7C1XaPVRDo0cL4GR349sycxI1GyelU/view?usp=sharing" target="_blank" rel="noopener">Paper</a></div>
+            <span class="read-more">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-        </article>
-        <article class="proj">
+        </a>
+        <a class="proj" href="projects/virtual-switch.html" target="_blank" rel="noopener">
           <div class="proj-cover teal">
             <span class="proj-kicker">Hardware · Granted patent</span>
             <i class="fa-solid fa-toggle-on"></i>
@@ -554,10 +557,10 @@
             <b>Touch-free virtual switch</b>
             <p>A wall switch you can work three ways: a finger gesture into a marked zone (microwave + ultrasonic sensing), a nearby phone over infrared, or any phone over Wi-Fi. Funded by the Government of Gujarat (SSIP).</p>
             <div class="tags"><span class="tag">Sensing</span><span class="tag">Microcontroller</span><span class="tag">IR / Wi-Fi</span></div>
-            <div class="proj-links"><a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=IN320778200" target="_blank" rel="noopener">Patent</a><a href="https://drive.google.com/file/d/1Z7kQRslFDfRBlY8wlyFXgpvKdh5PM438/view?usp=sharing" target="_blank" rel="noopener">Paper</a></div>
+            <span class="read-more">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-        </article>
-        <article class="proj">
+        </a>
+        <a class="proj" href="projects/rag-evaluation.html" target="_blank" rel="noopener">
           <div class="proj-cover indigo">
             <span class="proj-kicker">LLMs · Evaluation</span>
             <i class="fa-solid fa-magnifying-glass-chart"></i>
@@ -567,10 +570,10 @@
             <b>RAG evaluation benchmark</b>
             <p>A 500-query benchmark with human validation to measure retrieval quality and answer faithfulness, used to move from dense-only search to hybrid retrieval with cross-encoder reranking.</p>
             <div class="tags"><span class="tag">Recall@K</span><span class="tag">ROUGE-L</span><span class="tag">BERTScore</span></div>
-            
+            <span class="read-more">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-        </article>
-        <article class="proj">
+        </a>
+        <a class="proj" href="projects/drift-monitoring.html" target="_blank" rel="noopener">
           <div class="proj-cover orange">
             <span class="proj-kicker">MLOps · Monitoring</span>
             <i class="fa-solid fa-chart-line"></i>
@@ -580,9 +583,9 @@
             <b>Drift monitoring and safe retraining</b>
             <p>Distribution-shift checks on features and predictions that trigger retraining only after cooldown and label checks, with offline evaluation and human-approved rollout.</p>
             <div class="tags"><span class="tag">PSI</span><span class="tag">Kolmogorov–Smirnov</span><span class="tag">MLflow</span></div>
-            
+            <span class="read-more">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-        </article>
+        </a>
       </div>
     </section>
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG evaluation benchmark · Jay</title>
+  <meta name="description" content="Measuring what a retrieval-augmented assistant actually gets right, and using that to make retrieval better.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="indigo">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+    <div>
+      <div class="kicker">LLMs · BlueMax</div>
+      <h1>RAG evaluation benchmark</h1>
+      <p>Measuring what a retrieval-augmented assistant actually gets right, and using that to make retrieval better.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>500</b><span>benchmark queries with human validation</span></div>
+    <div class="stat"><b>0.61 → 0.78</b><span>Recall@5 after the retrieval redesign</span></div>
+    <div class="stat"><b>~50,000</b><span>internal documents in the knowledge base</span></div>
+  </div>
+
+  <h2>At a glance</h2>
+  <dl class="meta">
+    <dt>Role</dt><dd>AI Engineer</dd>
+    <dt>When</dt><dd>May 2024 – Jul 2025</dd>
+    <dt>System</dt><dd>Self-hosted RAG on Llama-2-13B, served on premise</dd>
+  </dl>
+
+  <h2>Context</h2>
+  <p>BlueMax ran a self-hosted retrieval-augmented generation (RAG) system over about 50,000 internal documents. To improve it, we first needed a reliable way to tell whether answers were finding the right evidence and staying faithful to it.</p>
+
+  <h2>What I built</h2>
+  <ul><li>A <b>500-query benchmark</b>, checked by people, for generative question answering.</li><li>Metrics for both halves of the system: <b>Recall@K</b> for retrieval, and <b>ROUGE-L</b> and <b>BERTScore</b> with human review for answer quality and faithfulness.</li></ul>
+
+  <h2>What it changed</h2>
+  <ul><li>The benchmark showed where dense-only search missed evidence.</li><li>Retrieval was redesigned as <b>dense search plus BM25</b> with <b>cross-encoder reranking</b>, raising Recall@5 from about <b>0.61 to 0.78</b>.</li></ul>
+
+
+  <h2>System diagrams</h2>
+  <div class="figs">
+    <figure><a href="../images/work/quality_and_latency_engineering_infographic.webp" target="_blank" rel="noopener"><img src="../images/work/quality_and_latency_engineering_infographic.webp" alt="Quality and latency engineering: system diagram" loading="lazy" width="1586" height="992"></a><figcaption><b>Quality and latency engineering</b>Recall@5 rose from about 61% to 78% with hybrid retrieval and reranking, and serving changes cut p95 time-to-first-token from about 5 s to 2 s.</figcaption></figure>
+    <figure><a href="../images/work/permission_aware_hybrid_retrieval_workflow.webp" target="_blank" rel="noopener"><img src="../images/work/permission_aware_hybrid_retrieval_workflow.webp" alt="Hybrid retrieval with permission boundaries: system diagram" loading="lazy" width="1586" height="992"></a><figcaption><b>Hybrid retrieval with permission boundaries</b>Dense and BM25 search run in parallel; keyword-only hits are re-checked against permissions before fusion and reranking.</figcaption></figure>
+    <figure><a href="../images/work/enterprise_rag_architecture_infographic.webp" target="_blank" rel="noopener"><img src="../images/work/enterprise_rag_architecture_infographic.webp" alt="Enterprise RAG architecture: system diagram" loading="lazy" width="1586" height="992"></a><figcaption><b>Enterprise RAG architecture</b>The offline indexing path and the online path from question to cited answer.</figcaption></figure>
+  </div>
+
+  <h2>Tools &amp; methods</h2>
+  <div class="tags"><span class="tag">RAG</span><span class="tag">Llama-2-13B</span><span class="tag">BM25</span><span class="tag">Cross-encoder reranking</span><span class="tag">Recall@K</span><span class="tag">ROUGE-L</span><span class="tag">BERTScore</span></div>
+
+</main>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML surrogate for antenna design · Jay</title>
+  <meta name="description" content="Reframing X-band microstrip patch antenna design as a learning problem, so that far fewer slow electromagnetic simulations are needed.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="orange">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+    <div>
+      <div class="kicker">Research · BVM Engineering College</div>
+      <h1>ML surrogate for antenna design</h1>
+      <p>Reframing X-band microstrip patch antenna design as a learning problem, so that far fewer slow electromagnetic simulations are needed.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>0.60 dB</b><span>mean error on the predicted S<sub>11</sub> response</span></div>
+    <div class="stat"><b>0.98 vs 3.52 dB</b><span>error on new shapes: CNN surrogate vs parametric model</span></div>
+    <div class="stat"><b>~18 vs ~40</b><span>full-wave simulations: optimized vs manual tuning</span></div>
+  </div>
+
+  <h2>At a glance</h2>
+  <dl class="meta">
+    <dt>Role</dt><dd>Undergraduate researcher</dd>
+    <dt>When</dt><dd>Jan 2018 – May 2020</dd>
+    <dt>Advisor</dt><dd>Dr. A. Vahora</dd>
+    <dt>Output</dt><dd>B.Tech. thesis, <i>Design of an X-Band Microstrip Patch Antenna Using Machine Learning and Bayesian Optimization</i></dd>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>Designing a patch antenna usually means tuning a layout by hand and checking each version with a full-wave electromagnetic simulation. Every simulation is slow, so reaching a target frequency response can take dozens of runs.</p>
+
+  <h2>What I did</h2>
+  <ul><li>Represented each antenna layout as an <b>image</b>, so one model could handle shapes beyond a fixed set of parameters.</li><li>Trained a <b>CNN surrogate</b> to predict the antenna's full S<sub>11</sub> response directly from that image.</li><li>Used the surrogate inside <b>Bayesian optimization</b> to choose which designs were worth a real full-wave simulation.</li></ul>
+
+  <h2>Results</h2>
+  <ul><li>The surrogate predicted the S<sub>11</sub> response with a <b>0.60 dB</b> mean error.</li><li>It stayed accurate on shapes outside the parametric design family, where a parametric model did not (<b>0.98 vs 3.52 dB</b>).</li><li>Surrogate-assisted Bayesian optimization met the target specification in about <b>18</b> full-wave simulations, against roughly <b>40</b> for manual tuning.</li></ul>
+
+
+  <h2>Tools &amp; methods</h2>
+  <div class="tags"><span class="tag">CNN</span><span class="tag">Surrogate modeling</span><span class="tag">Bayesian optimization</span><span class="tag">Full-wave EM simulation</span></div>
+
+  <h2>Links</h2>
+  <div class="links"><a class="btn" href="https://drive.google.com/file/d/1BIy8O-IlBj6S79oKB_dJ6L7N1zV1xwYj/view?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>Read the thesis</a></div>
+
+</main>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+</script>
+</body>
+</html>

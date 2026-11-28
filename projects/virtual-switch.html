@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touch-free virtual switch · Jay</title>
+  <meta name="description" content="A wall switch you never have to touch: control it with a finger gesture in the air, a nearby phone, or any phone over Wi-Fi.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="teal">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-icon"><i class="fa-solid fa-toggle-on"></i></div>
+    <div>
+      <div class="kicker">Hardware · Granted patent</div>
+      <h1>Touch-free virtual switch</h1>
+      <p>A wall switch you never have to touch: control it with a finger gesture in the air, a nearby phone, or any phone over Wi-Fi.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>No. 503842</b><span>Indian patent, granted Jan 28, 2024</span></div>
+    <div class="stat"><b>3 ways</b><span>to control one switch</span></div>
+    <div class="stat"><b>INR 50,000</b><span>Government of Gujarat (SSIP) funding</span></div>
+  </div>
+
+  <h2>At a glance</h2>
+  <dl class="meta">
+    <dt>Role</dt><dd>Co-designer and co-inventor</dd>
+    <dt>When</dt><dd>BVM Engineering College, 2018 – 2020</dd>
+    <dt>Team</dt><dd>Ankur Varma, Jay Suthar, Dr. Mehfuza S. Holia, Dr. Milendrakumar M. Solanki</dd>
+    <dt>Paper</dt><dd><i>Virtual Switch</i>, Journal of Operating Systems Development &amp; Trends (JoOSDT), vol. 5, no. 3, 2018</dd>
+  </dl>
+
+  <h2>How it works</h2>
+  <p>All three control modes drive the same microcontroller and relay:</p><ul><li><b>Gesture:</b> move a finger into a zone marked by an LED and a laser. Microwave presence sensing plus ultrasonic distance sensing detect it.</li><li><b>Nearby phone:</b> send a command over infrared.</li><li><b>Phone anywhere:</b> control the switch over Wi-Fi.</li></ul>
+
+  <h2>Patent</h2>
+  <ul><li><b>Smart Device Operated and Controlled Electronic Virtual Switch</b></li><li>Filed Aug 23, 2019 (Application No. 201921033984)</li><li>Granted Jan 28, 2024, Indian Patent No. 503842</li></ul>
+
+  <h2>Recognition</h2>
+  <ul><li><b>Undergraduate Star Researcher Award</b>, Gujarat Technological University (2024), for the granted patent.</li><li><b>Winner, Ideathon'18</b>, BVM Innovation &amp; Entrepreneurship Cell: an INR 20,000 grant to build the model.</li><li>Funded with <b>INR 50,000</b> by the Government of Gujarat (SSIP).</li></ul>
+
+
+  <h2>Tools &amp; methods</h2>
+  <div class="tags"><span class="tag">Embedded systems</span><span class="tag">Microcontroller</span><span class="tag">Microwave + ultrasonic sensing</span><span class="tag">Infrared</span><span class="tag">Wi-Fi</span></div>
+
+  <h2>Links</h2>
+  <div class="links"><a class="btn" href="https://patentscope.wipo.int/search/en/detail.jsf?docId=IN320778200" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced"></i>Patent on WIPO Patentscope</a><a class="btn" href="https://drive.google.com/file/d/1EP4XBxnNpkHyMT5OVv5dOfiy_Mf_WHHB/view?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-certificate"></i>Patent certificate</a><a class="btn" href="https://drive.google.com/file/d/1Z7kQRslFDfRBlY8wlyFXgpvKdh5PM438/view?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>Read the paper</a></div>
+
+</main>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+</script>
+</body>
+</html>
