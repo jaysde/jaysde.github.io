@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Researcher's Roadmap to Natural Language Processing (NLP): Where to Start and What to Read · Jay</title>
+  <meta name="description" content="From statistical language models to Transformers, Large Language Models, and the future of language intelligence.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../projects/project.css">
+  <link rel="stylesheet" href="article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="teal">
+<div class="progress" id="progress"></div>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#articles">&larr; All articles</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<div class="article-layout">
+  <aside class="toc" aria-label="Table of contents">
+    <details open id="tocDetails">
+      <summary>Contents</summary>
+      <ol class="toc-list"><li><a href="#introduction">Introduction</a></li><li><a href="#1-before-starting-understand-what-you-are-getting-into">Before Starting: Understand What You Are Getting Into</a></li><li><a href="#2-stage-one-the-foundations-of-statistical-nlp">Stage 1: The Foundations of Statistical NLP</a></li><li><a href="#3-stage-two-word-embeddings-and-language-representations">Stage 2: Word Embeddings and Language Representations</a></li><li><a href="#4-stage-three-sequence-to-sequence-learning-and-attention">Stage 3: Sequence-to-Sequence Learning and Attention</a></li><li><a href="#5-stage-four-the-emergence-of-pretrained-language-models">Stage 4: The Emergence of Pretrained Language Models</a></li><li><a href="#6-stage-five-scaling-laws-and-modern-language-model-architectures">Stage 5: Scaling Laws and Modern Language Model Architectures</a></li><li><a href="#7-stage-six-fine-tuning-alignment-and-retrieval-augmented-generation">Stage 6: Fine-Tuning, Alignment, and Retrieval-Augmented Generation</a></li><li><a href="#8-stage-seven-reasoning-planning-and-generalization">Stage 7: Reasoning, Planning, and Generalization</a></li><li><a href="#9-stage-eight-understanding-the-internal-intelligence-of-language-models">Stage 8: Understanding the Internal Intelligence of Language Models</a></li><li><a href="#10-how-to-read-research-papers-without-getting-lost">How to Read Research Papers Without Getting Lost</a></li><li><a href="#11-where-to-find-surveys-reviews-and-research-papers">Where to Find Surveys, Reviews, and Research Papers</a></li><li><a href="#12-a-suggested-12-week-learning-roadmap">A Suggested 12-Week Learning Roadmap</a></li><li><a href="#13-what-comes-after-nlp">What Comes After NLP?</a></li><li><a href="#conclusion">Conclusion</a></li></ol>
+    </details>
+  </aside>
+
+  <article class="article">
+    <header class="article-hero">
+      <div class="kicker">Guide · NLP</div>
+      <h1>A Researcher's Roadmap to Natural Language Processing (NLP): Where to Start and What to Read</h1>
+      <p class="dek">From statistical language models to Transformers, Large Language Models, and the future of language intelligence.</p>
+      <div class="byline">
+        <img src="../profile.png" alt="" width="36" height="36">
+        <span><b>Jay Suthar</b><br>December 11, 2026 · 15 min read</span>
+      </div>
+    </header>
+    
+
+<h2 id="introduction">Introduction</h2>
+<p>Natural Language Processing (NLP) is one of the most fascinating areas of Artificial Intelligence. It focuses on enabling machines to understand, interpret, process, and generate human language.</p>
+<p>Today, NLP powers technologies that have become part of our everyday lives: search engines, machine translation, voice assistants, recommendation systems, chatbots, and Large Language Models (LLMs) such as GPT.</p>
+<p>However, understanding modern NLP requires more than learning how to use a language model or implementing an application using an existing API.</p>
+<p>To understand the field deeply, it is important to understand how we got here.</p>
+<p>How did machines learn to represent words mathematically? Why did researchers move from recurrent neural networks to Transformers? What made pretrained language models so powerful? How did we progress from predicting the next word to developing systems capable of following instructions and solving complex reasoning tasks?</p>
+<p>These developments did not happen overnight. Each major breakthrough built upon earlier research, ideas, experiments, and limitations.</p>
+<p>This article provides a structured research roadmap for anyone who wants to enter NLP, understand its evolution, and eventually explore research in modern language models.</p>
+<p>The objective is not to read hundreds of unrelated papers. It is to understand the important research milestones, the problems they addressed, and how one idea led to another.</p>
+
+<h2 id="1-before-starting-understand-what-you-are-getting-into">1. Before Starting: Understand What You Are Getting Into</h2>
+<p>Before diving into research papers, it helps to understand the basic concepts that NLP builds upon.</p>
+<p>You do not need to be an expert in every subject, but some familiarity with the following areas will make reading research papers considerably easier.</p>
+<ul>
+<li><strong>Linear Algebra:</strong> Vectors, matrices, matrix multiplication, eigenvalues, and embeddings.</li>
+<li><strong>Probability and Statistics:</strong> Probability distributions, conditional probability, Bayes' theorem, and statistical inference.</li>
+<li><strong>Calculus:</strong> Derivatives, gradients, chain rule, and optimization.</li>
+<li><strong>Machine Learning:</strong> Supervised learning, unsupervised learning, loss functions, and model evaluation.</li>
+<li><strong>Deep Learning:</strong> Neural networks, backpropagation, activation functions, and gradient descent.</li>
+<li><strong>Python Programming:</strong> NumPy, PyTorch, and basic machine learning implementation.</li>
+</ul>
+<p>You do not have to master all these subjects before starting NLP. Learn them alongside your research journey whenever you encounter concepts that require deeper understanding.</p>
+<h3 id="recommended-foundational-resources">Recommended foundational resources</h3>
+<ul>
+<li><a href="https://web.stanford.edu/class/cs224n/" rel="noopener" target="_blank">Stanford CS224N: Natural Language Processing with Deep Learning</a></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/" rel="noopener" target="_blank">Speech and Language Processing – Daniel Jurafsky and James H. Martin</a></li>
+<li><a href="https://stanford-cs336.github.io/spring2025/" rel="noopener" target="_blank">Stanford CS336: Language Modeling from Scratch</a></li>
+</ul>
+<p>These resources provide the theoretical and practical foundations needed to understand the research papers that follow.</p>
+
+<section class="stage" id="2-stage-one-the-foundations-of-statistical-nlp"><div class="stage-head"><span class="stage-num">1</span><div><h2>The Foundations of Statistical NLP</h2><span class="period">1990s – Early 2010s</span></div></div>
+
+<p>To understand modern NLP, start with the period when researchers primarily approached language as a statistical problem.</p>
+<p>Early NLP systems relied heavily on manually designed rules, linguistic structures, probability distributions, and statistical models.</p>
+<p>Researchers wanted to answer fundamental questions:</p>
+<ul>
+<li>How can a machine estimate the probability of a sentence?</li>
+<li>How can words and their relationships be represented mathematically?</li>
+<li>How can a computer predict the next word?</li>
+<li>How can a machine translate one language into another?</li>
+</ul>
+<p>These questions established the foundation for modern neural language modeling.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1993</td>
+<td><a href="https://aclanthology.org/J93-2003/" rel="noopener" target="_blank">The Mathematics of Statistical Machine Translation</a></td>
+<td>Statistical approaches to translation</td>
+</tr>
+<tr>
+<td>1996</td>
+<td><a href="https://aclanthology.org/J96-1002/" rel="noopener" target="_blank">A Maximum Entropy Approach to Natural Language Processing</a></td>
+<td>Statistical NLP methods</td>
+</tr>
+<tr>
+<td>1997</td>
+<td><a href="https://doi.org/10.1162/neco.1997.9.8.1735" rel="noopener" target="_blank">Long Short-Term Memory (LSTM)</a></td>
+<td>Learning long-term dependencies</td>
+</tr>
+<tr>
+<td>2003</td>
+<td><a href="https://www.jmlr.org/papers/v3/bengio03a.html" rel="noopener" target="_blank">A Neural Probabilistic Language Model</a></td>
+<td>Neural language modeling</td>
+</tr>
+<tr>
+<td>2010</td>
+<td><a href="https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html" rel="noopener" target="_blank">Recurrent Neural Network Based Language Model</a></td>
+<td>Recurrent neural language models</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>You should understand the transition from traditional statistical approaches to neural language models.</p>
+<p>Pay particular attention to Yoshua Bengio's 2003 paper, <em>A Neural Probabilistic Language Model</em>. It is an important milestone in the development of neural language representations.</p>
+
+</div></section><section class="stage" id="3-stage-two-word-embeddings-and-language-representations"><div class="stage-head"><span class="stage-num">2</span><div><h2>Word Embeddings and Language Representations</h2><span class="period">2013 – 2018</span></div></div>
+
+<p>One of the biggest challenges in NLP was figuring out how to represent human language in a format that neural networks could understand.</p>
+<p>A computer does not inherently understand the meaning of words. It operates on numerical representations.</p>
+<p>This led researchers to develop word embeddings: numerical vectors that capture relationships between words.</p>
+<p>For example, words such as king, queen, man, and woman can occupy meaningful positions in a learned vector space.</p>
+<p>This period introduced several influential approaches, including Word2Vec, GloVe, and FastText.</p>
+<p>Later, researchers began developing contextual representations, where the meaning of a word could change depending on its surrounding sentence.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><a href="https://arxiv.org/abs/1301.3781" rel="noopener" target="_blank">Efficient Estimation of Word Representations in Vector Space</a></td>
+<td>Word2Vec</td>
+</tr>
+<tr>
+<td>2013</td>
+<td><a href="https://arxiv.org/abs/1310.4546" rel="noopener" target="_blank">Distributed Representations of Words and Phrases and their Compositionality</a></td>
+<td>CBOW, Skip-gram, negative sampling</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://aclanthology.org/D14-1162/" rel="noopener" target="_blank">GloVe: Global Vectors for Word Representation</a></td>
+<td>Global word representations</td>
+</tr>
+<tr>
+<td>2016</td>
+<td><a href="https://arxiv.org/abs/1607.04606" rel="noopener" target="_blank">Enriching Word Vectors with Subword Information</a></td>
+<td>FastText and subword information</td>
+</tr>
+<tr>
+<td>2016</td>
+<td><a href="https://arxiv.org/abs/1508.07909" rel="noopener" target="_blank">Neural Machine Translation of Rare Words with Subword Units</a></td>
+<td>Subword tokenization and BPE</td>
+</tr>
+<tr>
+<td>2018</td>
+<td><a href="https://arxiv.org/abs/1802.05365" rel="noopener" target="_blank">Deep Contextualized Word Representations</a></td>
+<td>ELMo and contextual embeddings</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>Focus on three important developments:</p>
+<ol>
+<li>How words became numerical vectors.</li>
+<li>Why static embeddings have limitations.</li>
+<li>How contextual representations improved the ability to capture meaning.</li>
+</ol>
+<p>Understanding this stage is essential because embeddings remain a fundamental part of modern language models.</p>
+
+</div></section><section class="stage" id="4-stage-three-sequence-to-sequence-learning-and-attention"><div class="stage-head"><span class="stage-num">3</span><div><h2>Sequence-to-Sequence Learning and Attention</h2><span class="period">2014 – 2017</span></div></div>
+
+<p>As neural networks became more effective at processing language, researchers started exploring how machines could transform one sequence into another.</p>
+<p>One major application was machine translation.</p>
+<p>For example, given an English sentence, a model should generate its equivalent in French.</p>
+<p>This led to the development of sequence-to-sequence (Seq2Seq) architectures.</p>
+<p>Initially, these models used an encoder to process the input and a decoder to generate the output. However, they faced a major limitation: compressing an entire input sequence into a single fixed-size representation could lose important information.</p>
+<p>Attention mechanisms addressed this problem by allowing models to focus on different parts of the input while generating each output token.</p>
+<p>This was one of the most important developments in the history of NLP.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2014</td>
+<td><a href="https://arxiv.org/abs/1406.1078" rel="noopener" target="_blank">Learning Phrase Representations using RNN Encoder–Decoder</a></td>
+<td>Encoder-decoder architecture</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://arxiv.org/abs/1409.3215" rel="noopener" target="_blank">Sequence to Sequence Learning with Neural Networks</a></td>
+<td>Seq2Seq learning</td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a href="https://arxiv.org/abs/1409.0473" rel="noopener" target="_blank">Neural Machine Translation by Jointly Learning to Align and Translate</a></td>
+<td>Bahdanau attention</td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a href="https://arxiv.org/abs/1508.04025" rel="noopener" target="_blank">Effective Approaches to Attention-based Neural Machine Translation</a></td>
+<td>Luong attention</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://arxiv.org/abs/1706.03762" rel="noopener" target="_blank">Attention Is All You Need</a></td>
+<td>Transformer architecture</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>The most important paper here is <em>Attention Is All You Need</em>.</p>
+<p>Published in 2017, this paper introduced the Transformer architecture, replacing recurrence with attention-based processing.</p>
+<p>You should understand:</p>
+<ul>
+<li>Self-attention.</li>
+<li>Multi-head attention.</li>
+<li>Positional encoding.</li>
+<li>Encoder and decoder blocks.</li>
+<li>Feed-forward networks.</li>
+<li>Residual connections and normalization.</li>
+</ul>
+<p>Do not rush through this paper. Understanding the Transformer architecture will make almost every subsequent LLM research paper easier to follow.</p>
+
+</div></section><section class="stage" id="5-stage-four-the-emergence-of-pretrained-language-models"><div class="stage-head"><span class="stage-num">4</span><div><h2>The Emergence of Pretrained Language Models</h2><span class="period">2018 – 2020</span></div></div>
+
+<p>The Transformer architecture changed the direction of NLP research.</p>
+<p>Instead of training a separate model for every language task, researchers began exploring whether a large model could first learn general language representations from massive text datasets and then be adapted to specific tasks.</p>
+<p>This gave rise to pretrained language models.</p>
+<p>Two major architectural directions emerged:</p>
+<ul>
+<li><strong>Encoder-only models:</strong> Designed primarily for understanding and representation tasks. BERT is a prominent example.</li>
+<li><strong>Decoder-only models:</strong> Designed for autoregressive language generation. GPT is a prominent example.</li>
+<li><strong>Encoder-decoder models:</strong> Designed to transform one sequence into another. T5 is a prominent example.</li>
+</ul>
+<p>These approaches established the foundations of modern foundation models.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018</td>
+<td><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" rel="noopener" target="_blank">Improving Language Understanding by Generative Pre-Training</a></td>
+<td>GPT-1</td>
+</tr>
+<tr>
+<td>2018</td>
+<td><a href="https://arxiv.org/abs/1810.04805" rel="noopener" target="_blank">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></td>
+<td>Bidirectional pretraining</td>
+</tr>
+<tr>
+<td>2019</td>
+<td><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" rel="noopener" target="_blank">Language Models are Unsupervised Multitask Learners</a></td>
+<td>GPT-2 and zero-shot learning</td>
+</tr>
+<tr>
+<td>2019</td>
+<td><a href="https://arxiv.org/abs/1907.11692" rel="noopener" target="_blank">RoBERTa: A Robustly Optimized BERT Pretraining Approach</a></td>
+<td>Pretraining optimization</td>
+</tr>
+<tr>
+<td>2019</td>
+<td><a href="https://arxiv.org/abs/1910.13461" rel="noopener" target="_blank">BART: Denoising Sequence-to-Sequence Pre-training</a></td>
+<td>Denoising objectives</td>
+</tr>
+<tr>
+<td>2020</td>
+<td><a href="https://arxiv.org/abs/1910.10683" rel="noopener" target="_blank">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer</a></td>
+<td>T5</td>
+</tr>
+<tr>
+<td>2020</td>
+<td><a href="https://arxiv.org/abs/2005.14165" rel="noopener" target="_blank">Language Models are Few-Shot Learners</a></td>
+<td>GPT-3 and in-context learning</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>You should understand why pretraining became so important and how a single model could acquire capabilities that transfer across multiple tasks.</p>
+<p>Pay particular attention to GPT-2, BERT, and GPT-3.</p>
+<p>They represent important milestones in the transition from task-specific NLP models to increasingly general-purpose language models.</p>
+
+</div></section><section class="stage" id="6-stage-five-scaling-laws-and-modern-language-model-architectures"><div class="stage-head"><span class="stage-num">5</span><div><h2>Scaling Laws and Modern Language Model Architectures</h2><span class="period">2020 – Present</span></div></div>
+
+<p>As pretrained language models became larger, researchers started investigating an important question:</p>
+<p>What happens when we continuously increase model parameters, training data, and computational resources?</p>
+<p>This led to the study of scaling laws.</p>
+<p>Researchers discovered empirical relationships between model performance, model size, training data, and computation.</p>
+<p>At the same time, researchers began developing more efficient architectures and training techniques.</p>
+<p>Mixture of Experts, FlashAttention, Rotary Positional Embeddings, and alternative sequence-modeling architectures became important research directions.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020</td>
+<td><a href="https://arxiv.org/abs/2001.08361" rel="noopener" target="_blank">Scaling Laws for Neural Language Models</a></td>
+<td>Scaling laws</td>
+</tr>
+<tr>
+<td>2021</td>
+<td><a href="https://arxiv.org/abs/2101.03961" rel="noopener" target="_blank">Switch Transformers</a></td>
+<td>Mixture of Experts</td>
+</tr>
+<tr>
+<td>2021</td>
+<td><a href="https://arxiv.org/abs/2104.09864" rel="noopener" target="_blank">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></td>
+<td>Rotary positional embeddings</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2203.15556" rel="noopener" target="_blank">Training Compute-Optimal Large Language Models</a></td>
+<td>Chinchilla scaling laws</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2204.02311" rel="noopener" target="_blank">PaLM: Scaling Language Modeling with Pathways</a></td>
+<td>Large-scale language modeling</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2205.14135" rel="noopener" target="_blank">FlashAttention</a></td>
+<td>Efficient attention computation</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2302.13971" rel="noopener" target="_blank">LLaMA: Open and Efficient Foundation Language Models</a></td>
+<td>Modern LLM design</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2312.00752" rel="noopener" target="_blank">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a></td>
+<td>State-space models</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2401.04088" rel="noopener" target="_blank">Mixtral of Experts</a></td>
+<td>Sparse expert models</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener" target="_blank">DeepSeek-V3 Technical Report</a></td>
+<td>Efficient large-scale MoE training</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>Focus on the relationship between:</p>
+<ul>
+<li>Model parameters.</li>
+<li>Training datasets.</li>
+<li>Computational requirements.</li>
+<li>Training efficiency.</li>
+<li>Inference efficiency.</li>
+<li>Architectural design.</li>
+</ul>
+<p>This stage is particularly important if you want to conduct research on the fundamental limitations and capabilities of large language models.</p>
+
+</div></section><section class="stage" id="7-stage-six-fine-tuning-alignment-and-retrieval-augmented-generation"><div class="stage-head"><span class="stage-num">6</span><div><h2>Fine-Tuning, Alignment, and Retrieval-Augmented Generation</h2><span class="period">2019 – Present</span></div></div>
+
+<p>A pretrained language model is not automatically a useful assistant.</p>
+<p>It may be capable of predicting text, but that does not necessarily mean it can follow instructions, answer questions reliably, or adapt to specialized tasks.</p>
+<p>Researchers therefore began investigating methods for adapting pretrained models to different objectives.</p>
+<p>Three important directions emerged:</p>
+<div class="dirs"><div class="dir"><b>Fine-tuning</b><p>Adapting an existing model to a particular task or dataset.</p></div><div class="dir"><b>Alignment</b><p>Training models to better follow human preferences and instructions.</p></div><div class="dir"><b>Retrieval-Augmented Generation</b><p>Combining language generation with external information retrieval.</p></div></div>
+
+
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020</td>
+<td><a href="https://arxiv.org/abs/2004.04906" rel="noopener" target="_blank">Dense Passage Retrieval for Open-Domain Question Answering</a></td>
+<td>Dense retrieval</td>
+</tr>
+<tr>
+<td>2020</td>
+<td><a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></td>
+<td>RAG</td>
+</tr>
+<tr>
+<td>2021</td>
+<td><a href="https://arxiv.org/abs/2106.09685" rel="noopener" target="_blank">LoRA: Low-Rank Adaptation of Large Language Models</a></td>
+<td>Parameter-efficient fine-tuning</td>
+</tr>
+<tr>
+<td>2021</td>
+<td><a href="https://arxiv.org/abs/2109.01652" rel="noopener" target="_blank">Finetuned Language Models Are Zero-Shot Learners</a></td>
+<td>Instruction tuning</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2203.02155" rel="noopener" target="_blank">Training Language Models to Follow Instructions with Human Feedback</a></td>
+<td>InstructGPT and RLHF</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2212.08073" rel="noopener" target="_blank">Constitutional AI: Harmlessness from AI Feedback</a></td>
+<td>AI feedback</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2305.14314" rel="noopener" target="_blank">QLoRA: Efficient Finetuning of Quantized LLMs</a></td>
+<td>Quantized fine-tuning</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2305.18290" rel="noopener" target="_blank">Direct Preference Optimization</a></td>
+<td>Preference optimization</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>Understand how researchers transformed pretrained models into systems that can follow instructions, use external knowledge, and adapt to different tasks.</p>
+<p>You should also understand the relationship between supervised fine-tuning, reinforcement learning from human feedback, and direct preference optimization.</p>
+
+</div></section><section class="stage" id="8-stage-seven-reasoning-planning-and-generalization"><div class="stage-head"><span class="stage-num">7</span><div><h2>Reasoning, Planning, and Generalization</h2><span class="period">2022 – Present</span></div></div>
+
+<p>This is where NLP research starts intersecting with some of the deeper questions in Artificial Intelligence.</p>
+<p>Traditional NLP research often focused on language understanding, classification, translation, and generation.</p>
+<p>Modern language models have introduced a broader set of questions:</p>
+<p>Can a language model solve unfamiliar problems? Can it perform multi-step reasoning? Can it plan a sequence of actions? Does increasing computation improve its reasoning capabilities?</p>
+<p>Researchers have explored these questions through prompting strategies, search-based methods, reinforcement learning, and additional inference-time computation.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2201.11903" rel="noopener" target="_blank">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a></td>
+<td>Multi-step reasoning</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2203.11171" rel="noopener" target="_blank">Self-Consistency Improves Chain of Thought Reasoning</a></td>
+<td>Reasoning path selection</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2206.07682" rel="noopener" target="_blank">Emergent Abilities of Large Language Models</a></td>
+<td>Emergent capabilities</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2210.03629" rel="noopener" target="_blank">ReAct: Synergizing Reasoning and Acting in Language Models</a></td>
+<td>Reasoning and acting</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2305.10601" rel="noopener" target="_blank">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a></td>
+<td>Search-based reasoning</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2304.15004" rel="noopener" target="_blank">Are Emergent Abilities of Large Language Models a Mirage?</a></td>
+<td>Critical examination of emergence</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2408.03314" rel="noopener" target="_blank">Scaling LLM Test-Time Compute Optimally</a></td>
+<td>Inference-time scaling</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2501.12948" rel="noopener" target="_blank">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></td>
+<td>Reinforcement learning for reasoning</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>This stage should encourage you to think beyond benchmark performance.</p>
+<p>Explore questions such as:</p>
+<ul>
+<li>What does reasoning actually mean in neural language models?</li>
+<li>Does chain-of-thought prompting reveal genuine reasoning capabilities?</li>
+<li>How does additional inference-time computation improve performance?</li>
+<li>Can models generalize to problems they have never encountered?</li>
+<li>What is the relationship between language, reasoning, and planning?</li>
+</ul>
+<p>These are active research questions, and there is still considerable room for new discoveries.</p>
+
+</div></section><section class="stage" id="9-stage-eight-understanding-the-internal-intelligence-of-language-models"><div class="stage-head"><span class="stage-num">8</span><div><h2>Understanding the Internal Intelligence of Language Models</h2><span class="period">2019 – Present</span></div></div>
+
+<p>The final stage moves from building language models to understanding what happens inside them.</p>
+<p>A model may generate a correct answer, but how does it arrive at that answer?</p>
+<p>What information is stored in its internal representations? How do attention heads contribute to computation? How does in-context learning work? Do language models develop internal representations of the world?</p>
+<p>These questions connect NLP with representation learning, mechanistic interpretability, cognitive science, and the broader study of intelligence.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Papers to read</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Research paper</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td><a href="https://arxiv.org/abs/1905.05950" rel="noopener" target="_blank">BERT Rediscovers the Classical NLP Pipeline</a></td>
+<td>Internal linguistic representations</td>
+</tr>
+<tr>
+<td>2021</td>
+<td><a href="https://transformer-circuits.pub/2021/framework/index.html" rel="noopener" target="_blank">A Mathematical Framework for Transformer Circuits</a></td>
+<td>Transformer interpretability</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2209.11895" rel="noopener" target="_blank">In-context Learning and Induction Heads</a></td>
+<td>Internal mechanisms of in-context learning</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><a href="https://arxiv.org/abs/2208.01066" rel="noopener" target="_blank">What Can Transformers Learn In-Context?</a></td>
+<td>In-context learning capabilities</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2210.13382" rel="noopener" target="_blank">Emergent World Representations</a></td>
+<td>Internal world representations</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2303.12712" rel="noopener" target="_blank">Sparks of Artificial General Intelligence: Early Experiments with GPT-4</a></td>
+<td>General-purpose capabilities</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2305.04388" rel="noopener" target="_blank">Language Models Don't Always Say What They Think</a></td>
+<td>Faithfulness of generated explanations</td>
+</tr>
+</tbody>
+</table></div></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div>
+<p>The objective is to develop a deeper understanding of the mechanisms behind language model capabilities.</p>
+<p>Rather than treating an LLM as a black box, investigate how information is represented, processed, and transformed inside neural networks.</p>
+<p>This is where NLP connects with some of the most interesting questions about general-purpose intelligence.</p>
+
+</div></section><h2 id="10-how-to-read-research-papers-without-getting-lost">10. How to Read Research Papers Without Getting Lost</h2>
+<p>One of the biggest mistakes beginners make is attempting to read every paper cited by a research paper.</p>
+<p>Imagine finding a 2025 paper that references 20 different papers published between 2005 and 2024.</p>
+<p>Should you read all 20 before understanding the 2025 paper?</p>
+<p>Not necessarily.</p>
+<p>Research papers are connected through citation networks, but not every citation has equal importance.</p>
+<p>A better approach is to follow a structured reading strategy.</p>
+<div class="steps"><div class="step" id="step-1-start-with-a-survey-paper"><span class="step-num">1</span><div><h3>Start with a survey paper</h3>
+<p>Survey papers summarize the development of an entire research area.</p>
+<p>They explain the major approaches, categorize existing methods, discuss important developments, and identify open research questions.</p>
+<p>Instead of immediately reading 20 individual papers, start with a survey that gives you a map of the field.</p>
+<p>Some useful starting points include:</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2003.08271" rel="noopener" target="_blank">Pre-trained Models for Natural Language Processing: A Survey</a></li>
+<li><a href="https://arxiv.org/abs/2303.18223" rel="noopener" target="_blank">A Survey of Large Language Models</a></li>
+</ul>
+</div></div><div class="step" id="step-2-identify-foundational-papers"><span class="step-num">2</span><div><h3>Identify foundational papers</h3>
+<p>After understanding the broad research landscape, identify the papers that introduced the important concepts.</p>
+<p>For example, if you are studying Transformers, you should understand the progression from recurrent sequence models to attention mechanisms and eventually the original Transformer architecture.</p>
+<p>Do not treat every paper in a survey as equally important.</p>
+<p>Prioritize the research that introduced a new architecture, objective, learning mechanism, or fundamental idea.</p>
+</div></div><div class="step" id="step-3-follow-backward-citations-selectively"><span class="step-num">3</span><div><h3>Follow backward citations selectively</h3>
+<p>Backward citations are the papers referenced by the paper you are reading.</p>
+<p>Look for references that explain:</p>
+<ul>
+<li>The original problem formulation.</li>
+<li>The architecture being extended.</li>
+<li>The mathematical foundation.</li>
+<li>The baseline methods.</li>
+<li>The limitations of previous research.</li>
+</ul>
+<p>Read those papers when they help explain something you do not understand.</p>
+</div></div><div class="step" id="step-4-follow-forward-citations"><span class="step-num">4</span><div><h3>Follow forward citations</h3>
+<p>Forward citations are newer papers that cite the research paper you are studying.</p>
+<p>They help you understand what happened after the original contribution.</p>
+<p>For example, after reading <em>Attention Is All You Need</em>, investigate later research that modified attention mechanisms, improved computational efficiency, or introduced new positional representations.</p>
+<p>This helps you understand not just the original contribution, but also its influence on the research community.</p>
+</div></div><div class="step" id="step-5-maintain-a-research-notebook"><span class="step-num">5</span><div><h3>Maintain a research notebook</h3>
+<p>For every paper, write down the answers to these questions:</p>
+<ol>
+<li>What problem is the paper trying to solve?</li>
+<li>What limitations existed in previous approaches?</li>
+<li>What is the main contribution?</li>
+<li>What is the mathematical formulation?</li>
+<li>How does the proposed architecture or algorithm work?</li>
+<li>What experiments support the claims?</li>
+<li>What limitations and open research questions remain?</li>
+</ol>
+<p>The objective is not to memorize every equation. It is to understand the reasoning behind the research.</p>
+
+</div></div></div><h2 id="11-where-to-find-surveys-reviews-and-research-papers">11. Where to Find Surveys, Reviews, and Research Papers</h2>
+<p>Finding the right research papers is just as important as reading them.</p>
+<p>The following platforms are particularly useful for discovering research and exploring citation networks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Primary purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://scholar.google.com/" rel="noopener" target="_blank">Google Scholar</a></td>
+<td>Search papers and explore citations</td>
+</tr>
+<tr>
+<td><a href="https://www.semanticscholar.org/" rel="noopener" target="_blank">Semantic Scholar</a></td>
+<td>Discover related research and citation networks</td>
+</tr>
+<tr>
+<td><a href="https://www.connectedpapers.com/" rel="noopener" target="_blank">Connected Papers</a></td>
+<td>Visualize related research papers</td>
+</tr>
+<tr>
+<td><a href="https://www.researchrabbit.ai/" rel="noopener" target="_blank">ResearchRabbit</a></td>
+<td>Explore research collections and citation relationships</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv</a></td>
+<td>Discover recent preprints</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/" rel="noopener" target="_blank">ACL Anthology</a></td>
+<td>Explore NLP conference and journal publications</td>
+</tr>
+<tr>
+<td><a href="https://paperswithcode.com/" rel="noopener" target="_blank">Papers with Code</a></td>
+<td>Connect research papers with implementations</td>
+</tr>
+</tbody>
+</table></div>
+<p>A particularly useful approach is to search for terms such as:</p>
+<ul class="chips">
+<li>"A Survey of Natural Language Processing"</li>
+<li>"A Survey of Neural Language Models"</li>
+<li>"A Survey of Pretrained Language Models"</li>
+<li>"A Survey of Large Language Models"</li>
+<li>"A Survey of Transformer Architectures"</li>
+<li>"A Survey of In-Context Learning"</li>
+<li>"A Survey of Reasoning in Large Language Models"</li>
+</ul>
+<p>Surveys are an excellent starting point when entering a new research area because they provide a structured overview before you dive into individual contributions.</p>
+
+<h2 id="12-a-suggested-12-week-learning-roadmap">12. A Suggested 12-Week Learning Roadmap</h2>
+<p>If you are starting from scratch, you can use the following schedule to organize your research journey.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Timeline</th>
+<th>Research area</th>
+<th>Primary objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 1</td>
+<td>Statistical NLP</td>
+<td>Understand language modeling foundations</td>
+</tr>
+<tr>
+<td>Weeks 2–3</td>
+<td>Word embeddings</td>
+<td>Understand language representations</td>
+</tr>
+<tr>
+<td>Week 4</td>
+<td>Seq2Seq and attention</td>
+<td>Understand the evolution toward Transformers</td>
+</tr>
+<tr>
+<td>Weeks 5–6</td>
+<td>Transformers and pretrained models</td>
+<td>Understand GPT, BERT, and T5</td>
+</tr>
+<tr>
+<td>Weeks 7–8</td>
+<td>Scaling and architectures</td>
+<td>Understand modern LLM development</td>
+</tr>
+<tr>
+<td>Weeks 9–10</td>
+<td>Fine-tuning and alignment</td>
+<td>Understand how pretrained models are adapted</td>
+</tr>
+<tr>
+<td>Week 11</td>
+<td>Reasoning and planning</td>
+<td>Explore emerging language model capabilities</td>
+</tr>
+<tr>
+<td>Week 12</td>
+<td>Interpretability and world models</td>
+<td>Investigate internal representations and intelligence</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a suggested structure, not a deadline. Some papers may require several days of study, particularly those introducing new mathematical formulations or architectures.</p>
+<p>It is better to deeply understand one foundational paper than to superficially read ten papers without understanding their contributions.</p>
+
+<h2 id="13-what-comes-after-nlp">13. What Comes After NLP?</h2>
+<p>NLP is no longer an isolated research discipline.</p>
+<p>Modern language model research intersects with several broader areas of Artificial Intelligence.</p>
+<p>Once you understand the fundamentals of NLP and Transformers, you can explore:</p>
+<div class="dirs"><div class="dir"><b>Representation Learning</b><p>How do neural networks learn meaningful representations of information?</p></div><div class="dir"><b>Foundation Models</b><p>Can a single model learn capabilities that transfer across different tasks and domains?</p></div><div class="dir"><b>Multimodal Learning</b><p>How can models understand and connect text, images, audio, video, and other forms of information?</p></div><div class="dir"><b>Generalization and Transfer Learning</b><p>How do models acquire knowledge that remains useful when encountering unfamiliar problems?</p></div><div class="dir"><b>Reasoning and Planning</b><p>How can neural networks perform structured reasoning and plan sequences of actions?</p></div><div class="dir"><b>World Models</b><p>Can AI systems develop internal representations of the environment and use them to predict future states?</p></div><div class="dir"><b>Reinforcement Learning</b><p>How can learning from interaction and feedback improve decision-making and problem-solving?</p></div></div>
+
+
+
+
+
+
+<p>These research directions extend beyond traditional NLP and connect to the broader pursuit of general-purpose intelligence.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Learning NLP is not about memorizing a collection of architectures or knowing how to call an LLM API.</p>
+<p>It is about understanding how researchers gradually solved the problem of representing, learning, and generating human language.</p>
+<p>The journey begins with statistical language models, moves through neural networks and word embeddings, progresses into sequence-to-sequence learning and Transformers, and eventually reaches foundation models, reasoning, and the study of internal model representations.</p>
+<p>Every major development builds upon ideas from previous research.</p>
+<p>If there is one recommendation to take away from this roadmap, it is this:</p>
+<blockquote class="pull">Do not read research papers as isolated documents. Understand the problems that motivated them, the limitations they addressed, and the ideas they introduced for the next generation of research.</blockquote>
+<p>That is how you move from simply learning NLP to thinking like an NLP researcher.</p>
+<p>And that is where meaningful research begins.</p>
+    <div class="article-end">
+      <a class="btn" href="../index.html#articles"><i class="fa-solid fa-arrow-left"></i> Back to all articles</a>
+      <a class="btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+    </div>
+  </article>
+</div>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+
+  // Reading progress bar
+  var bar = document.getElementById('progress');
+  function prog() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', prog, { passive: true }); prog();
+
+  // Collapse the contents on small screens; highlight the current section
+  var det = document.getElementById('tocDetails');
+  if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open');
+  det.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open'); });
+  });
+  var links = {}; det.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article h2[id], .article section.stage[id]'));
+  function spy() {
+    var cur = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) cur = h; });
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', !!cur && cur.id === k); });
+  }
+  document.addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
