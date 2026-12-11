@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Complete Roadmap to Learning Computer Vision: From Fundamentals to Modern Research · Jay</title>
+  <meta name="description" content="An approachable guide to understanding computer vision, exploring its major research milestones, and discovering where to begin.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../projects/project.css">
+  <link rel="stylesheet" href="article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="indigo">
+<div class="progress" id="progress"></div>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#articles">&larr; All articles</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<div class="article-layout">
+  <aside class="toc" aria-label="Table of contents">
+    <details open id="tocDetails">
+      <summary>Contents</summary>
+      <ol class="toc-list"><li><a href="#introduction">Introduction</a></li><li><a href="#1-what-is-computer-vision">What Is Computer Vision?</a></li><li><a href="#2-what-should-you-know-before-starting">What Should You Know Before Starting?</a></li><li><a href="#3-understanding-the-evolution-of-computer-vision">Understanding the Evolution of Computer Vision</a><ol class="toc-sub"><li><a href="#stage-1-classical-computer-vision">1. Classical Computer Vision</a></li><li><a href="#stage-2-the-deep-learning-revolution">2. The Deep Learning Revolution</a></li><li><a href="#stage-3-object-detection-and-image-segmentation">3. Object Detection and Image Segmentation</a></li><li><a href="#stage-4-vision-transformers">4. Vision Transformers</a></li><li><a href="#stage-5-self-supervised-learning-and-representation-learning">5. Self-Supervised Learning and Representation Learning</a></li><li><a href="#stage-6-multimodal-learning-and-vision-language-models">6. Multimodal Learning and Vision-Language Models</a></li><li><a href="#stage-7-generative-computer-vision">7. Generative Computer Vision</a></li><li><a href="#stage-8-3d-computer-vision-and-spatial-understanding">8. 3D Computer Vision and Spatial Understanding</a></li><li><a href="#stage-9-predictive-learning-and-world-models">9. Predictive Learning and World Models</a></li></ol></li><li><a href="#4-where-should-you-actually-start">Where Should You Actually Start?</a></li><li><a href="#5-how-to-read-computer-vision-research-papers">How to Read Computer Vision Research Papers</a></li><li><a href="#6-where-to-find-computer-vision-research-papers">Where to Find Computer Vision Research Papers</a></li><li><a href="#7-a-practical-12-week-learning-roadmap">A Practical 12-Week Learning Roadmap</a></li><li><a href="#8-what-comes-after-computer-vision">What Comes After Computer Vision?</a></li><li><a href="#conclusion">Conclusion</a></li></ol>
+    </details>
+  </aside>
+
+  <article class="article">
+    <header class="article-hero">
+      <div class="kicker">Guide · Computer vision</div>
+      <h1>A Complete Roadmap to Learning Computer Vision: From Fundamentals to Modern Research</h1>
+      <p class="dek">An approachable guide to understanding computer vision, exploring its major research milestones, and discovering where to begin.</p>
+      <div class="byline">
+        <img src="../profile.png" alt="" width="36" height="36">
+        <span><b>Jay Suthar</b><br>December 11, 2026 · 14 min read</span>
+      </div>
+    </header>
+    
+
+<h2 id="introduction">Introduction</h2>
+<p>Imagine a computer that can recognize a cat in a photograph, identify pedestrians on a busy road, understand the contents of a video, reconstruct a three-dimensional environment from multiple images, or help a robot understand the physical world around it.</p>
+<p>These capabilities are made possible by <strong>Computer Vision</strong>, a field of artificial intelligence that enables machines to interpret, understand, and extract meaningful information from visual data.</p>
+<p>Computer vision has evolved considerably over the past several decades. What began with mathematical techniques for detecting edges, corners, and visual patterns has developed into a field involving deep learning, transformers, self-supervised learning, multimodal foundation models, 3D scene understanding, and predictive world models.</p>
+<p>However, getting started can be confusing.</p>
+<p>There are thousands of research papers, hundreds of architectures, and several interconnected research directions. Someone entering the field might encounter terms such as CNNs, YOLO, Vision Transformers, CLIP, DINO, NeRF, and JEPA without understanding how these ideas relate to one another.</p>
+<p>The best way to approach computer vision is not to randomly read papers or jump directly into the latest models. Instead, understand the progression of the field, learn the fundamental concepts, and follow the research developments that led to today's systems.</p>
+<p>This guide provides a structured path to do exactly that.</p>
+
+<h2 id="1-what-is-computer-vision">1. What Is Computer Vision?</h2>
+<p>Computer vision is a branch of artificial intelligence concerned with enabling machines to extract information and develop an understanding of the visual world.</p>
+<p>Humans naturally recognize objects, distinguish between different environments, understand spatial relationships, and interpret motion. Computer vision attempts to develop computational systems capable of performing similar tasks.</p>
+<p>Some of its major applications include:</p>
+<ul>
+<li><strong>Image classification:</strong> Determining what an image contains.</li>
+<li><strong>Object detection:</strong> Identifying and locating objects within an image.</li>
+<li><strong>Image segmentation:</strong> Identifying individual objects or regions at the pixel level.</li>
+<li><strong>Object tracking:</strong> Following objects across video frames.</li>
+<li><strong>Depth estimation:</strong> Estimating the distance of objects from a camera.</li>
+<li><strong>3D reconstruction:</strong> Recovering three-dimensional structures from visual observations.</li>
+<li><strong>Visual question answering:</strong> Answering questions about images and videos.</li>
+<li><strong>Visual navigation:</strong> Helping autonomous systems understand their surroundings.</li>
+</ul>
+<p>These applications may appear different, but they share a common objective: extracting useful representations and information from visual observations.</p>
+<p>Understanding this shared foundation is important before exploring individual research areas.</p>
+<h2 id="2-what-should-you-know-before-starting">2. What Should You Know Before Starting?</h2>
+<p>You do not need to be an expert in mathematics or artificial intelligence before learning computer vision. However, a few foundational concepts will make the journey considerably easier.</p>
+<h3 id="programming">Programming</h3>
+<p>Python is the most commonly used programming language in modern computer vision research.</p>
+<p>You should be comfortable with:</p>
+<ul>
+<li>Python fundamentals and object-oriented programming.</li>
+<li>NumPy for numerical computing.</li>
+<li>Matplotlib for visualization.</li>
+<li>OpenCV for image processing.</li>
+<li>PyTorch for implementing and training deep learning models.</li>
+</ul>
+<h3 id="mathematics">Mathematics</h3>
+<p>Some mathematical concepts appear repeatedly throughout computer vision:</p>
+<ul>
+<li>Linear algebra: vectors, matrices, matrix multiplication, eigenvalues, and eigenvectors.</li>
+<li>Calculus: derivatives, gradients, and the chain rule.</li>
+<li>Probability and statistics: probability distributions, expectation, variance, and Bayesian concepts.</li>
+<li>Optimization: gradient descent, stochastic gradient descent, and loss functions.</li>
+</ul>
+<p>You do not need to master every topic before proceeding. Learn the mathematics alongside the research concepts that require it.</p>
+<h3 id="machine-learning-and-deep-learning">Machine Learning and Deep Learning</h3>
+<p>Before studying advanced computer vision architectures, understand:</p>
+<ul>
+<li>Supervised and unsupervised learning.</li>
+<li>Training, validation, and testing.</li>
+<li>Overfitting and regularization.</li>
+<li>Neural networks and backpropagation.</li>
+<li>Activation and loss functions.</li>
+<li>Convolutional neural networks.</li>
+<li>Representation learning.</li>
+</ul>
+<p>A good understanding of these concepts will make the research literature much easier to follow.</p>
+
+<h2 id="3-understanding-the-evolution-of-computer-vision">3. Understanding the Evolution of Computer Vision</h2>
+<p>One of the most useful ways to understand computer vision is to study how the field evolved.</p>
+<p>Rather than treating every architecture as an independent invention, consider the problems researchers were attempting to solve and how each generation of techniques addressed the limitations of previous approaches.</p>
+<section class="stage" id="stage-1-classical-computer-vision"><div class="stage-head"><span class="stage-num">1</span><div><h3>Classical Computer Vision</h3><span class="period">Before the deep learning revolution</span></div></div>
+
+<p>Early computer vision systems relied heavily on mathematical operations, image processing techniques, and manually designed visual features.</p>
+<p>Researchers developed methods to identify edges, corners, textures, and distinctive patterns in images.</p>
+<p>Some important developments include:</p>
+<ul class="chips">
+<li>Canny Edge Detection (1986)</li>
+<li>Harris Corner Detector (1988)</li>
+<li>Scale-Invariant Feature Transform (SIFT, 2004)</li>
+<li>Histograms of Oriented Gradients (HOG, 2005)</li>
+</ul>
+<p>These techniques helped computers identify useful visual characteristics without learning them through large neural networks.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://doi.org/10.1109/TPAMI.1986.4767851" rel="noopener" target="_blank">A Computational Approach to Edge Detection – Canny</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1023/B:VISI.0000029664.99615.94" rel="noopener" target="_blank">Distinctive Image Features from Scale-Invariant Keypoints – SIFT</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1109/CVPR.2005.177" rel="noopener" target="_blank">Histograms of Oriented Gradients for Human Detection</a><span class="src">DOI</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>How images are represented, how visual features are extracted, and why handcrafted features eventually became limiting.</p></div>
+</section><section class="stage" id="stage-2-the-deep-learning-revolution"><div class="stage-head"><span class="stage-num">2</span><div><h3>The Deep Learning Revolution</h3><span class="period">1998–2016</span></div></div>
+
+<p>The introduction of convolutional neural networks changed how computers learned visual information.</p>
+<p>Instead of manually designing features, neural networks could learn increasingly sophisticated visual representations directly from training data.</p>
+<p>Some important milestones include:</p>
+<ul class="chips">
+<li>LeNet (1998)</li>
+<li>ImageNet (2009)</li>
+<li>AlexNet (2012)</li>
+<li>VGG (2014)</li>
+<li>GoogLeNet (2014)</li>
+<li>ResNet (2015)</li>
+<li>DenseNet (2017)</li>
+</ul>
+<p>AlexNet was particularly influential because it demonstrated the effectiveness of deep convolutional networks for large-scale image classification.</p>
+<p>ResNet subsequently introduced residual connections, making it possible to train much deeper neural networks.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://doi.org/10.1109/5.726791" rel="noopener" target="_blank">Gradient-Based Learning Applied to Document Recognition – LeNet</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1109/CVPR.2009.5206848" rel="noopener" target="_blank">ImageNet: A Large-Scale Hierarchical Image Database</a><span class="src">DOI</span></li>
+<li><a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks" rel="noopener" target="_blank">ImageNet Classification with Deep Convolutional Neural Networks – AlexNet</a><span class="src">NeurIPS</span></li>
+<li><a href="https://arxiv.org/abs/1409.1556" rel="noopener" target="_blank">Very Deep Convolutional Networks for Large-Scale Image Recognition – VGG</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1512.03385" rel="noopener" target="_blank">Deep Residual Learning for Image Recognition – ResNet</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Convolution, feature maps, pooling, receptive fields, backpropagation, residual connections, and how neural networks learn visual representations.</p></div>
+</section><section class="stage" id="stage-3-object-detection-and-image-segmentation"><div class="stage-head"><span class="stage-num">3</span><div><h3>Object Detection and Image Segmentation</h3><span class="period">2014–Present</span></div></div>
+
+<p>Image classification answers a relatively simple question: What is in this image?</p>
+<p>But real-world applications often require more information.</p>
+<p>For example, an autonomous vehicle needs to identify pedestrians, cars, traffic signs, and other objects while determining their locations.</p>
+<p>This led to major developments in object detection.</p>
+<p>Important research milestones include:</p>
+<ul class="chips">
+<li>R-CNN (2014)</li>
+<li>Fast R-CNN (2015)</li>
+<li>Faster R-CNN (2015)</li>
+<li>YOLO (2016)</li>
+<li>Mask R-CNN (2017)</li>
+<li>DETR (2020)</li>
+</ul>
+<p>Segmentation introduced another important capability: understanding visual scenes at the pixel level.</p>
+<p>Important papers include:</p>
+<ul class="chips">
+<li>Fully Convolutional Networks (2015)</li>
+<li>U-Net (2015)</li>
+<li>Mask R-CNN (2017)</li>
+<li>Segment Anything Model (2023)</li>
+<li>Segment Anything Model 2 (2024)</li>
+</ul>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1311.2524" rel="noopener" target="_blank">Rich Feature Hierarchies for Accurate Object Detection – R-CNN</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1506.01497" rel="noopener" target="_blank">Faster R-CNN</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1506.02640" rel="noopener" target="_blank">You Only Look Once – YOLO</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1411.4038" rel="noopener" target="_blank">Fully Convolutional Networks for Semantic Segmentation</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1505.04597" rel="noopener" target="_blank">U-Net</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2005.12872" rel="noopener" target="_blank">End-to-End Object Detection with Transformers – DETR</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2304.02643" rel="noopener" target="_blank">Segment Anything</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Bounding boxes, region proposals, anchor boxes, classification and localization losses, semantic segmentation, instance segmentation, and end-to-end object detection.</p></div>
+</section><section class="stage" id="stage-4-vision-transformers"><div class="stage-head"><span class="stage-num">4</span><div><h3>Vision Transformers</h3><span class="period">2017–Present</span></div></div>
+
+<p>Transformers initially became prominent in natural language processing.</p>
+<p>The publication of <em>Attention Is All You Need</em> in 2017 introduced an architecture based on attention mechanisms rather than recurrent neural networks.</p>
+<p>Researchers subsequently explored whether similar architectures could work effectively with images.</p>
+<p>This led to Vision Transformers (ViT).</p>
+<p>Instead of processing images exclusively through convolutional operations, Vision Transformers divide images into smaller patches and represent those patches as tokens.</p>
+<p>The model then uses attention mechanisms to learn relationships between different visual regions.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1706.03762" rel="noopener" target="_blank">Attention Is All You Need (2017)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2010.11929" rel="noopener" target="_blank">An Image Is Worth 16×16 Words – Vision Transformer (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2012.12877" rel="noopener" target="_blank">Training Data-Efficient Image Transformers – DeiT (2021)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2103.14030" rel="noopener" target="_blank">Swin Transformer (2021)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Self-attention, query-key-value representations, positional embeddings, image patch embeddings, transformer encoders, and hierarchical visual representations.</p></div>
+</section><section class="stage" id="stage-5-self-supervised-learning-and-representation-learning"><div class="stage-head"><span class="stage-num">5</span><div><h3>Self-Supervised Learning and Representation Learning</h3><span class="period">2020–Present</span></div></div>
+
+<p>This is one of the most important developments in modern computer vision.</p>
+<p>Traditional supervised learning relies on labeled datasets. For example, an image classification model may require millions of images labeled as cats, dogs, cars, or other objects.</p>
+<p>However, collecting and labeling large datasets is expensive and time-consuming.</p>
+<p>Self-supervised learning explores how models can learn useful representations from data without requiring conventional human-provided labels for every training example.</p>
+<p>Researchers developed approaches such as contrastive learning, self-distillation, and masked image modeling.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/2002.05709" rel="noopener" target="_blank">A Simple Framework for Contrastive Learning of Visual Representations – SimCLR (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1911.05722" rel="noopener" target="_blank">Momentum Contrast for Unsupervised Visual Representation Learning – MoCo (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2006.07733" rel="noopener" target="_blank">Bootstrap Your Own Latent – BYOL (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2104.14294" rel="noopener" target="_blank">Emerging Properties in Self-Supervised Vision Transformers – DINO (2021)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2111.06377" rel="noopener" target="_blank">Masked Autoencoders Are Scalable Vision Learners – MAE (2021)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2304.07193" rel="noopener" target="_blank">DINOv2: Learning Robust Visual Features without Supervision (2023)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Contrastive learning, positive and negative pairs, latent representations, self-distillation, masking strategies, and transfer learning.</p></div>
+</section><section class="stage" id="stage-6-multimodal-learning-and-vision-language-models"><div class="stage-head"><span class="stage-num">6</span><div><h3>Multimodal Learning and Vision-Language Models</h3><span class="period">2021–Present</span></div></div>
+
+<p>A visual system that recognizes objects is useful. However, a system that can connect images with language and answer questions about what it sees introduces an entirely different level of capability.</p>
+<p>Multimodal learning investigates how models can learn from multiple types of information, including images, text, audio, and video.</p>
+<p>One of the most influential developments was CLIP, which demonstrated how visual and textual representations could be aligned through large-scale image-text training.</p>
+<p>This opened new possibilities for zero-shot classification, image retrieval, and vision-language applications.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/2103.00020" rel="noopener" target="_blank">Learning Transferable Visual Models From Natural Language Supervision – CLIP (2021)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2204.14198" rel="noopener" target="_blank">Flamingo: A Visual Language Model for Few-Shot Learning (2022)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2301.12597" rel="noopener" target="_blank">BLIP-2: Bootstrapping Language-Image Pre-training (2023)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2304.08485" rel="noopener" target="_blank">Visual Instruction Tuning – LLaVA (2023)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2303.15343" rel="noopener" target="_blank">Sigmoid Loss for Language Image Pre-Training – SigLIP (2023)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Cross-modal representations, image-text alignment, contrastive objectives, visual instruction tuning, and multimodal foundation models.</p></div>
+</section><section class="stage" id="stage-7-generative-computer-vision"><div class="stage-head"><span class="stage-num">7</span><div><h3>Generative Computer Vision</h3><span class="period">2013–Present</span></div></div>
+
+<p>Computer vision is not limited to understanding existing images. Researchers have also developed models capable of generating new visual content.</p>
+<p>Generative models learn patterns and distributions from training data and use those learned representations to produce new samples.</p>
+<p>Some of the most important developments include:</p>
+<ul class="chips">
+<li>Variational Autoencoders (VAE)</li>
+<li>Generative Adversarial Networks (GAN)</li>
+<li>Diffusion Models</li>
+<li>Latent Diffusion Models</li>
+</ul>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1312.6114" rel="noopener" target="_blank">Auto-Encoding Variational Bayes (2013)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1406.2661" rel="noopener" target="_blank">Generative Adversarial Nets (2014)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2006.11239" rel="noopener" target="_blank">Denoising Diffusion Probabilistic Models (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2112.10752" rel="noopener" target="_blank">High-Resolution Image Synthesis with Latent Diffusion Models (2022)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Latent spaces, generative distributions, adversarial training, denoising, diffusion processes, and image synthesis.</p></div>
+</section><section class="stage" id="stage-8-3d-computer-vision-and-spatial-understanding"><div class="stage-head"><span class="stage-num">8</span><div><h3>3D Computer Vision and Spatial Understanding</h3><span class="period">2017–Present</span></div></div>
+
+<p>Understanding a two-dimensional image is only one part of visual intelligence.</p>
+<p>The physical world is three-dimensional. Objects have depth, shape, orientation, and spatial relationships.</p>
+<p>3D computer vision investigates how machines can reconstruct and understand this structure using visual observations.</p>
+<p>This research is particularly important for robotics, autonomous systems, augmented reality, and embodied AI.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1612.00593" rel="noopener" target="_blank">PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation (2017)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2003.08934" rel="noopener" target="_blank">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis (2020)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2308.04079" rel="noopener" target="_blank">3D Gaussian Splatting for Real-Time Radiance Field Rendering (2023)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2503.11651" rel="noopener" target="_blank">VGGT: Visual Geometry Grounded Transformer (2025)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Point clouds, depth estimation, camera geometry, coordinate systems, pose estimation, neural scene representations, and 3D reconstruction.</p></div>
+</section><section class="stage" id="stage-9-predictive-learning-and-world-models"><div class="stage-head"><span class="stage-num">9</span><div><h3>Predictive Learning and World Models</h3><span class="period">2018–Present</span></div></div>
+
+<p>An important direction in modern AI research is moving beyond recognizing what is currently visible toward learning how the world behaves and how it may change.</p>
+<p>This introduces the concept of world models.</p>
+<p>A world model attempts to learn an internal representation of an environment that can be used to predict future states and support planning.</p>
+<p>For example, a robot should not only recognize a cup on a table. It should also understand spatial relationships, anticipate how the scene might change when it acts, and use that information to plan its next movement.</p>
+<p>Research into predictive visual learning and world models is particularly relevant to this direction.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1803.10122" rel="noopener" target="_blank">World Models (2018)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2301.08243" rel="noopener" target="_blank">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture – I-JEPA (2023)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2404.08471" rel="noopener" target="_blank">Revisiting Feature Prediction for Learning Visual Representations from Video – V-JEPA (2024)</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2506.09985" rel="noopener" target="_blank">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning (2025)</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Predictive representations, latent-space prediction, temporal learning, video understanding, action-conditioned prediction, and planning.</p></div>
+
+</section><h2 id="4-where-should-you-actually-start">4. Where Should You Actually Start?</h2>
+<p>After exploring these research directions, it is natural to wonder which papers you should read first.</p>
+<p>The answer is simple: do not attempt to read every paper in chronological order.</p>
+<p>Instead, follow a dependency-based learning path.</p>
+<p>Here is a recommended sequence for someone starting computer vision with the intention of eventually exploring modern research.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Research paper</th>
+<th>What to learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AlexNet</td>
+<td>Deep visual learning</td>
+</tr>
+<tr>
+<td>2</td>
+<td>VGG</td>
+<td>CNN architecture</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ResNet</td>
+<td>Residual connections</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Faster R-CNN</td>
+<td>Object detection</td>
+</tr>
+<tr>
+<td>5</td>
+<td>YOLO</td>
+<td>Real-time detection</td>
+</tr>
+<tr>
+<td>6</td>
+<td>U-Net</td>
+<td>Image segmentation</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Attention Is All You Need</td>
+<td>Transformer fundamentals</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Vision Transformer</td>
+<td>Transformers for images</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SimCLR</td>
+<td>Contrastive learning</td>
+</tr>
+<tr>
+<td>10</td>
+<td>BYOL</td>
+<td>Self-supervised learning</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DINO</td>
+<td>Visual representation learning</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MAE</td>
+<td>Masked image modeling</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CLIP</td>
+<td>Vision-language alignment</td>
+</tr>
+<tr>
+<td>14</td>
+<td>DINOv2</td>
+<td>General-purpose visual representations</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Segment Anything</td>
+<td>Promptable segmentation</td>
+</tr>
+<tr>
+<td>16</td>
+<td>LLaVA</td>
+<td>Multimodal instruction following</td>
+</tr>
+<tr>
+<td>17</td>
+<td>I-JEPA</td>
+<td>Predictive representation learning</td>
+</tr>
+<tr>
+<td>18</td>
+<td>V-JEPA</td>
+<td>Learning from video</td>
+</tr>
+<tr>
+<td>19</td>
+<td>NeRF</td>
+<td>3D scene representations</td>
+</tr>
+<tr>
+<td>20</td>
+<td>V-JEPA 2</td>
+<td>World models and planning</td>
+</tr>
+</tbody>
+</table></div>
+<p>This sequence gives you a foundation before introducing increasingly advanced research concepts.</p>
+<p>You can also explore different directions depending on your interests. Someone interested in medical imaging might spend more time on segmentation, while someone interested in robotics might prioritize 3D vision, spatial understanding, and predictive learning.</p>
+<h2 id="5-how-to-read-computer-vision-research-papers">5. How to Read Computer Vision Research Papers</h2>
+<p>Reading research papers is a skill that develops over time.</p>
+<p>Your objective should not be to memorize every equation or reproduce every experiment immediately. Instead, focus on understanding the research problem and the contribution of each paper.</p>
+<p>For every paper, try answering these questions:</p>
+<div class="qs"><div class="q"><span class="q-num">1</span><div><b>What problem is the paper trying to solve?</b><p>Understand the research problem before examining the proposed solution.</p></div></div>
+
+<div class="q"><span class="q-num">2</span><div><b>What limitations existed in previous approaches?</b><p>Identify what earlier methods could not accomplish and why researchers needed a different approach.</p></div></div>
+
+<div class="q"><span class="q-num">3</span><div><b>What is the main contribution?</b><p>Determine whether the paper introduces a new architecture, training strategy, dataset, optimization method, or evaluation approach.</p></div></div>
+
+<div class="q"><span class="q-num">4</span><div><b>How does the proposed method work?</b><p>Study the architecture diagrams, mathematical formulation, training procedure, and important design decisions.</p></div></div>
+
+<div class="q"><span class="q-num">5</span><div><b>What experiments support the claims?</b><p>Examine the datasets, baselines, evaluation metrics, ablation studies, and experimental results.</p></div></div>
+
+<div class="q"><span class="q-num">6</span><div><b>What limitations remain?</b><p>Think about what the proposed approach still cannot solve. These limitations can help you identify possible research directions.</p></div></div>
+
+</div><h3 id="should-you-read-every-paper-referenced-by-a-research-paper">Should You Read Every Paper Referenced by a Research Paper?</h3>
+<p>No.</p>
+<p>A research paper may cite dozens or even hundreds of previous publications. Reading all of them is neither necessary nor an efficient way to enter a research area.</p>
+<p>Instead, follow a citation trail selectively.</p>
+<p>Start with the paper you are reading. Identify the few references that directly support its central contribution or introduce concepts you do not understand.</p>
+<p>For example, when reading Vision Transformer, you should understand the original Transformer architecture and the relevant CNN foundations. You do not need to read every paper cited in its introduction.</p>
+<p>A useful strategy is:</p>
+<ul>
+<li>Read the abstract to understand the research problem.</li>
+<li>Read the introduction to identify the motivation.</li>
+<li>Examine the architecture and methodology.</li>
+<li>Identify important predecessor papers.</li>
+<li>Read those predecessor papers when they are necessary for understanding.</li>
+<li>Examine the experiments and limitations.</li>
+<li>Explore papers that cite the original work to understand subsequent developments.</li>
+</ul>
+<p>This creates a connected understanding of research rather than an overwhelming collection of unrelated papers.</p>
+
+<h2 id="6-where-to-find-computer-vision-research-papers">6. Where to Find Computer Vision Research Papers</h2>
+<p>Once you understand the fundamentals, you will need reliable sources for discovering research papers.</p>
+<p>Here are some useful resources:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>What it offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/list/cs.CV/recent" rel="noopener" target="_blank">arXiv – Computer Vision</a></td>
+<td>New computer vision preprints</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/" rel="noopener" target="_blank">CVF Open Access</a></td>
+<td>CVPR, ICCV and WACV papers</td>
+</tr>
+<tr>
+<td><a href="https://scholar.google.com/" rel="noopener" target="_blank">Google Scholar</a></td>
+<td>Citation tracking and related papers</td>
+</tr>
+<tr>
+<td><a href="https://www.semanticscholar.org/" rel="noopener" target="_blank">Semantic Scholar</a></td>
+<td>Research discovery and citation relationships</td>
+</tr>
+<tr>
+<td><a href="https://paperswithcode.com/" rel="noopener" target="_blank">Papers with Code</a></td>
+<td>Papers, benchmarks and implementations</td>
+</tr>
+<tr>
+<td><a href="https://www.connectedpapers.com/" rel="noopener" target="_blank">Connected Papers</a></td>
+<td>Visual exploration of related research</td>
+</tr>
+<tr>
+<td><a href="https://openreview.net/" rel="noopener" target="_blank">OpenReview</a></td>
+<td>Research submissions, reviews and discussions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some particularly important conferences in computer vision include:</p>
+<ul>
+<li>CVPR — IEEE/CVF Conference on Computer Vision and Pattern Recognition.</li>
+<li>ICCV — IEEE/CVF International Conference on Computer Vision.</li>
+<li>ECCV — European Conference on Computer Vision.</li>
+<li>WACV — Winter Conference on Applications of Computer Vision.</li>
+</ul>
+<p>For broader machine learning research, also follow NeurIPS, ICML and ICLR.</p>
+
+<h2 id="7-a-practical-12-week-learning-roadmap">7. A Practical 12-Week Learning Roadmap</h2>
+<p>Reading papers alone is not enough. You should combine theoretical understanding with practical experimentation.</p>
+<p>Here is a suggested 12-week roadmap.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Practical activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Image processing and classical CV</td>
+<td>Implement edge detection and image transformations</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CNN fundamentals</td>
+<td>Train an image classifier</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CNN architectures</td>
+<td>Implement a ResNet-based classifier</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Object detection</td>
+<td>Experiment with YOLO</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Image segmentation</td>
+<td>Implement U-Net</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Attention mechanisms</td>
+<td>Implement basic self-attention</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Vision Transformers</td>
+<td>Fine-tune a ViT model</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Self-supervised learning</td>
+<td>Experiment with contrastive learning</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Vision-language models</td>
+<td>Explore CLIP for image retrieval</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Generative models</td>
+<td>Experiment with a diffusion model</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3D computer vision</td>
+<td>Explore depth estimation or NeRF</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Predictive learning</td>
+<td>Study JEPA and video representation learning</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use datasets such as MNIST, CIFAR-10, ImageNet, COCO, and ADE20K to experiment with different computer vision tasks.</p>
+<p>You do not need expensive hardware to begin. Small datasets, pretrained models, and cloud GPU environments are sufficient for many introductory experiments.</p>
+
+<h2 id="8-what-comes-after-computer-vision">8. What Comes After Computer Vision?</h2>
+<p>Computer vision is no longer an isolated research discipline. It increasingly intersects with several broader areas of artificial intelligence.</p>
+<p>Once you have developed a solid understanding of visual representation learning, you can explore:</p>
+<div class="dirs"><div class="dir"><b>Vision Foundation Models</b><p>Models that learn general-purpose visual representations and transfer across multiple downstream tasks.</p></div><div class="dir"><b>Multimodal Foundation Models</b><p>Systems that combine visual information with language, audio, video, and other modalities.</p></div><div class="dir"><b>3D and Spatial Intelligence</b><p>Systems that understand geometry, spatial relationships, depth, and the structure of physical environments.</p></div><div class="dir"><b>Video Understanding</b><p>Models that learn temporal relationships, motion, events, and interactions across video sequences.</p></div><div class="dir"><b>World Models</b><p>Models that develop predictive representations of environments and support reasoning about future states.</p></div><div class="dir"><b>Embodied AI and Robotics</b><p>Systems that combine perception, reasoning, planning, and physical interaction with the environment.</p></div></div>
+
+
+
+
+
+
+
+
+
+
+
+<p>These directions are closely connected, but they are not interchangeable. Each has its own research questions, methodologies, and challenges.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Getting into computer vision can initially feel overwhelming because the field contains decades of research and an enormous number of interconnected ideas.</p>
+<p>The most effective approach is to understand the foundations, follow the major architectural developments, and gradually explore modern research directions.</p>
+<p>Start with classical image processing and convolutional neural networks. Move into object detection, segmentation, and Vision Transformers. Then explore self-supervised learning, multimodal foundation models, generative vision, and 3D understanding.</p>
+<p>Most importantly, do not treat research papers as isolated publications. Try to understand the problems that motivated them, the limitations they addressed, and the ideas they introduced for subsequent research.</p>
+<p>Computer vision began with teaching machines to identify visual patterns. Today, researchers are investigating how machines can develop transferable visual representations, understand complex scenes, predict changes in the environment, and interact with the physical world.</p>
+<p>That progression makes computer vision one of the most exciting entry points into modern artificial intelligence research.</p>
+<blockquote class="pull">The best place to start is not the latest paper. It is understanding the research that made the latest paper possible.</blockquote>
+    <div class="article-end">
+      <a class="btn" href="../index.html#articles"><i class="fa-solid fa-arrow-left"></i> Back to all articles</a>
+      <a class="btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+    </div>
+  </article>
+</div>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+
+  // Reading progress bar
+  var bar = document.getElementById('progress');
+  function prog() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', prog, { passive: true }); prog();
+
+  // Collapse the contents on small screens; highlight the current section
+  var det = document.getElementById('tocDetails');
+  if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open');
+  det.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open'); });
+  });
+  var links = {}; det.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article h2[id], .article section.stage[id]'));
+  function spy() {
+    var cur = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) cur = h; });
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', !!cur && cur.id === k); });
+  }
+  document.addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
