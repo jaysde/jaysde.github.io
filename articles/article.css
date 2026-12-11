@@ -105,3 +105,12 @@ blockquote.pull { margin: 34px 0 10px; padding: 18px 24px; border-left: 4px soli
 .step h3 { margin: 0 0 6px; font-size: 17px; }
 .step p, .step li { font-size: 15.5px; }
 .reading td:nth-child(2) { min-width: 190px; } .reading td:nth-child(3) { min-width: 170px; }
+ul.papers { padding-left: 20px; font-size: 15.5px; line-height: 1.55; }
+ul.papers li { margin-bottom: 8px; }
+ul.papers .src { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .4px; color: var(--venue); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 5px; vertical-align: 1px; }
+.dir ul { padding-left: 18px; font-size: 15px; margin-bottom: 12px; }
+.dir li { margin-bottom: 4px; }
+/* Paper sequences: A → B → C */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 16px; }
+.flow span { font-size: 14px; font-weight: 600; border: 1px solid var(--border-strong); border-left: 3px solid var(--c); border-radius: 6px; padding: 3px 10px; background: var(--panel); }
+.flow i { font-size: 12px; color: var(--c); }

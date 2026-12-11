@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reinforcement Learning: A Research Roadmap From the Fundamentals to Modern AI · Jay</title>
+  <meta name="description" content="An introduction to reinforcement learning, its evolution, landmark research papers, and a structured reading path for anyone who wants to understand the field from the ground up.">
+  <link rel="icon" type="image/png" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../projects/project.css">
+  <link rel="stylesheet" href="article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="orange">
+<div class="progress" id="progress"></div>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="../index.html">Jay Suthar</a>
+    <a class="back" href="../index.html#articles">&larr; All articles</a>
+    <button class="theme-btn" aria-label="Toggle dark mode" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<div class="article-layout">
+  <aside class="toc" aria-label="Table of contents">
+    <details open id="tocDetails">
+      <summary>Contents</summary>
+      <ol class="toc-list"><li><a href="#introduction">Introduction</a></li><li><a href="#1-understanding-the-foundations-of-reinforcement-learning">Understanding the foundations of reinforcement learning</a></li><li><a href="#2-the-evolution-of-reinforcement-learning">The evolution of reinforcement learning</a><ol class="toc-sub"><li><a href="#era-1-mathematical-foundations-and-dynamic-programming-1950-1987">1. Mathematical foundations and dynamic programming</a></li><li><a href="#era-2-classical-reinforcement-learning-1988-2005">2. Classical reinforcement learning</a></li><li><a href="#era-3-deep-reinforcement-learning-2013-2018">3. Deep reinforcement learning</a></li><li><a href="#era-4-planning-search-and-self-play-2016-2021">4. Planning, search, and self-play</a></li><li><a href="#era-5-world-models-and-model-based-reinforcement-learning-2018-present">5. World models and model-based reinforcement learning</a></li></ol></li><li><a href="#3-important-research-branches-beyond-the-main-timeline">Important research branches beyond the main timeline</a><ol class="toc-sub"><li><a href="#a-exploration-and-intrinsic-motivation">A. Exploration and intrinsic motivation</a></li><li><a href="#b-generalization-and-transfer-learning">B. Generalization and transfer learning</a></li><li><a href="#c-offline-reinforcement-learning">C. Offline reinforcement learning</a></li><li><a href="#d-imitation-learning-and-inverse-reinforcement-learning">D. Imitation learning and inverse reinforcement learning</a></li><li><a href="#e-multi-agent-reinforcement-learning">E. Multi-agent reinforcement learning</a></li><li><a href="#f-robotics-and-embodied-intelligence">F. Robotics and embodied intelligence</a></li></ol></li><li><a href="#4-the-intersection-of-reinforcement-learning-and-large-language-models">The intersection of reinforcement learning and large language models</a></li><li><a href="#5-where-should-a-beginner-actually-start">Where should a beginner actually start?</a></li><li><a href="#6-a-practical-research-roadmap">A practical research roadmap</a></li><li><a href="#7-choosing-a-research-direction">Choosing a research direction</a></li><li><a href="#conclusion">Conclusion</a></li></ol>
+    </details>
+  </aside>
+
+  <article class="article">
+    <header class="article-hero">
+      <div class="kicker">Guide · Reinforcement learning</div>
+      <h1>Reinforcement Learning: A Research Roadmap From the Fundamentals to Modern AI</h1>
+      <p class="dek">An introduction to reinforcement learning, its evolution, landmark research papers, and a structured reading path for anyone who wants to understand the field from the ground up.</p>
+      <div class="byline">
+        <img src="../profile.png" alt="" width="36" height="36">
+        <span><b>Jay Suthar</b><br>December 11, 2026 · 16 min read</span>
+      </div>
+    </header>
+    
+
+<h2 id="introduction">Introduction</h2>
+<p>Reinforcement Learning (RL) is one of the fundamental areas of artificial intelligence. It studies how an intelligent agent can learn to make decisions by interacting with an environment, observing the consequences of its actions, and improving its behavior through experience.</p>
+<p>Unlike supervised learning, where a model learns from labeled examples, reinforcement learning does not necessarily receive the correct answer for every situation. Instead, it learns through interaction and feedback.</p>
+<p>Consider a robot learning to walk. Nobody needs to explicitly program every movement of its legs. The robot can attempt different movements, observe whether it maintains balance or falls, receive feedback, and gradually discover better ways to move.</p>
+<p>The same underlying idea can be applied to playing games, controlling autonomous vehicles, optimizing industrial processes, training robotic systems, and improving the reasoning capabilities of large language models.</p>
+<p>However, understanding reinforcement learning is not simply about learning algorithms such as Q-Learning, DQN, PPO, or SAC. Each algorithm emerged from a particular research problem, and many modern developments build upon decades of earlier work.</p>
+<p>For someone entering the field, the real challenge is knowing where to begin, which papers matter, how different research directions connect, and how to follow the development of an idea over time.</p>
+<p>This guide provides a structured path through that research landscape.</p>
+
+<h2 id="1-understanding-the-foundations-of-reinforcement-learning">1. Understanding the foundations of reinforcement learning</h2>
+<p>Before exploring modern research, it is important to understand the mathematical problem that reinforcement learning attempts to solve.</p>
+<p>Most classical reinforcement learning problems are formulated as Markov Decision Processes (MDPs).</p>
+<p>An MDP consists of five fundamental elements:</p>
+<ul>
+<li><strong>Agent:</strong> The system that makes decisions.</li>
+<li><strong>Environment:</strong> The world in which the agent operates.</li>
+<li><strong>State:</strong> The information describing the current situation.</li>
+<li><strong>Action:</strong> A decision made by the agent.</li>
+<li><strong>Reward:</strong> Feedback indicating the immediate desirability of an outcome.</li>
+</ul>
+<p>The agent observes a state, chooses an action, receives a reward, and transitions into another state.</p>
+<p>The objective is not necessarily to maximize the immediate reward. Instead, the agent attempts to maximize its expected cumulative reward over time.</p>
+<p>This introduces several important concepts:</p>
+<div class="dirs"><div class="dir"><b>Policy</b><p>A strategy that determines which action an agent should take in a given state.</p></div><div class="dir"><b>Value function</b><p>An estimate of the expected future reward associated with a state.</p></div><div class="dir"><b>Action-value function</b><p>An estimate of the expected future reward associated with taking a particular action in a particular state.</p></div><div class="dir"><b>Exploration and exploitation</b><p>The balance between trying unfamiliar actions and using actions that have already demonstrated good results.</p></div><div class="dir"><b>Bellman equation</b><p>A mathematical relationship that expresses the value of a state in terms of its immediate reward and future expected value.</p></div></div>
+
+
+
+
+<p>These concepts form the foundation of almost every major reinforcement learning algorithm.</p>
+<h3 id="where-to-start">Where to start</h3>
+<p>The best starting point is <em>Reinforcement Learning: An Introduction</em>, Second Edition, by Richard Sutton and Andrew Barto.</p>
+<p><a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Read the book online for free</a>.</p>
+<p>It provides a systematic introduction to the mathematical foundations, value functions, dynamic programming, Monte Carlo methods, temporal-difference learning, and policy optimization.</p>
+<p>Do not rush through this material. Understanding these ideas will make later research papers considerably easier to follow.</p>
+
+<h2 id="2-the-evolution-of-reinforcement-learning">2. The evolution of reinforcement learning</h2>
+<p>Reinforcement learning did not emerge as a single algorithm. It developed through several research directions, each attempting to address limitations in previous approaches.</p>
+<p>Understanding this evolution helps explain why modern algorithms are designed the way they are.</p>
+<section class="stage" id="era-1-mathematical-foundations-and-dynamic-programming-1950-1987"><div class="stage-head"><span class="stage-num">1</span><div><h3>Mathematical foundations and dynamic programming</h3><span class="period">1950–1987</span></div></div>
+<p>The early development of reinforcement learning was closely connected to dynamic programming, optimal control, decision theory, and mathematical optimization.</p>
+<p>Researchers were interested in understanding how an agent could make a sequence of decisions while maximizing its long-term outcomes.</p>
+<p>Richard Bellman's work on dynamic programming established mathematical principles that later became central to reinforcement learning.</p>
+<p>Markov Decision Processes provided a framework for representing sequential decision-making under uncertainty.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://books.google.com/books?q=Dynamic+Programming+and+Markov+Processes+Bellman" rel="noopener" target="_blank">Dynamic Programming and Markov Processes — Richard Bellman, 1960</a><span class="src">Book</span></li>
+</ul></div>
+
+<p>The period established the mathematical language required to formulate and solve sequential decision-making problems.</p>
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Dynamic programming, MDPs, Bellman equations, value iteration, policy iteration, and optimal control.</p></div>
+</section><section class="stage" id="era-2-classical-reinforcement-learning-1988-2005"><div class="stage-head"><span class="stage-num">2</span><div><h3>Classical reinforcement learning</h3><span class="period">1988–2005</span></div></div>
+<p>The next major development was learning directly from experience rather than relying entirely on a known mathematical model of the environment.</p>
+<p>Temporal-Difference Learning became an important development because it allowed an agent to update its predictions using successive estimates rather than waiting for the final outcome of an entire sequence.</p>
+<p>This was followed by algorithms such as Q-Learning and SARSA, which allowed agents to learn action values through interaction.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://doi.org/10.1007/BF00115009" rel="noopener" target="_blank">Learning to Predict by the Methods of Temporal Differences — Richard Sutton, 1988</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1007/BF00992698" rel="noopener" target="_blank">Q-Learning — Christopher Watkins and Peter Dayan, 1992</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1007/BF00992696" rel="noopener" target="_blank">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning — Ronald Williams, 1992</a><span class="src">DOI</span></li>
+<li><a href="https://papers.nips.cc/paper_files/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html" rel="noopener" target="_blank">Policy Gradient Methods for Reinforcement Learning with Function Approximation — Sutton et al., 2000</a><span class="src">NeurIPS</span></li>
+</ol></div>
+
+<p>These contributions established many of the fundamental approaches used in reinforcement learning today.</p>
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Monte Carlo learning, TD learning, Q-Learning, SARSA, policy gradients, and actor–critic architectures.</p></div>
+</section><section class="stage" id="era-3-deep-reinforcement-learning-2013-2018"><div class="stage-head"><span class="stage-num">3</span><div><h3>Deep reinforcement learning</h3><span class="period">2013–2018</span></div></div>
+<p>Classical reinforcement learning worked well for relatively small and manageable state spaces. However, real-world problems often involve enormous amounts of information.</p>
+<p>Consider an agent playing a video game. Its input might consist of thousands of pixels rather than a small set of predefined states.</p>
+<p>Deep learning provided a way to learn useful representations directly from complex observations.</p>
+<p>A major milestone came from DeepMind's Deep Q-Network (DQN), which combined deep neural networks with Q-Learning.</p>
+<p>The resulting system learned to play Atari games directly from screen pixels.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1312.5602" rel="noopener" target="_blank">Playing Atari with Deep Reinforcement Learning — 2013</a><span class="src">arXiv</span></li>
+<li><a href="https://doi.org/10.1038/nature14236" rel="noopener" target="_blank">Human-Level Control Through Deep Reinforcement Learning — 2015</a><span class="src">DOI</span></li>
+<li><a href="https://arxiv.org/abs/1509.02971" rel="noopener" target="_blank">Continuous Control with Deep Reinforcement Learning — 2015</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1502.05477" rel="noopener" target="_blank">Trust Region Policy Optimization — 2015</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1602.01783" rel="noopener" target="_blank">Asynchronous Methods for Deep Reinforcement Learning — 2016</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1707.06347" rel="noopener" target="_blank">Proximal Policy Optimization Algorithms — 2017</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1801.01290" rel="noopener" target="_blank">Soft Actor-Critic — 2018</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<p>This period introduced several influential algorithm families, including DQN, DDPG, A3C, TRPO, PPO, and SAC.</p>
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Neural function approximation, experience replay, target networks, policy optimization, actor–critic methods, and continuous control.</p></div>
+</section><section class="stage" id="era-4-planning-search-and-self-play-2016-2021"><div class="stage-head"><span class="stage-num">4</span><div><h3>Planning, search, and self-play</h3><span class="period">2016–2021</span></div></div>
+<p>Another important research direction explored whether agents could improve their decision-making through planning and simulated experience.</p>
+<p>AlphaGo demonstrated that deep neural networks combined with reinforcement learning and tree search could achieve extraordinary performance in Go.</p>
+<p>AlphaGo Zero took this further by learning through self-play without relying on human game demonstrations.</p>
+<p>AlphaZero extended the approach to chess, shogi, and Go.</p>
+<p>MuZero introduced another important idea: an agent could learn an internal model useful for planning without being given the complete rules of the environment.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://doi.org/10.1038/nature16961" rel="noopener" target="_blank">Mastering the Game of Go with Deep Neural Networks and Tree Search — 2016</a><span class="src">DOI</span></li>
+<li><a href="https://doi.org/10.1038/nature24270" rel="noopener" target="_blank">Mastering the Game of Go without Human Knowledge — 2017</a><span class="src">DOI</span></li>
+<li><a href="https://arxiv.org/abs/1712.01815" rel="noopener" target="_blank">Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm — 2017</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1911.08265" rel="noopener" target="_blank">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model — MuZero, 2019</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<p>This research connected reinforcement learning with search, planning, strategic reasoning, and self-improvement.</p>
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Monte Carlo Tree Search, self-play, model-based planning, learned dynamics, and search-based decision-making.</p></div>
+</section><section class="stage" id="era-5-world-models-and-model-based-reinforcement-learning-2018-present"><div class="stage-head"><span class="stage-num">5</span><div><h3>World models and model-based reinforcement learning</h3><span class="period">2018–present</span></div></div>
+<p>One of the most interesting directions in modern reinforcement learning is the development of world models.</p>
+<p>A world model is an internal representation that allows an agent to predict how its environment may evolve.</p>
+<p>Instead of learning only which action produces a desirable reward, an agent can learn how the environment changes in response to different actions.</p>
+<p>It can then use this knowledge to imagine possible future situations and plan accordingly.</p>
+<p>This is an important conceptual shift.</p>
+<p>An agent does not have to rely exclusively on repeatedly interacting with the real environment. It can also learn from predictions generated by its internal model.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/1803.10122" rel="noopener" target="_blank">World Models — 2018</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1811.04551" rel="noopener" target="_blank">Learning Latent Dynamics for Planning from Pixels — PlaNet, 2018</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1912.01603" rel="noopener" target="_blank">Dream to Control: Learning Behaviors by Latent Imagination — Dreamer, 2019</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2010.02193" rel="noopener" target="_blank">Mastering Atari with Discrete World Models — DreamerV2, 2020</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2301.04104" rel="noopener" target="_blank">Mastering Diverse Domains through World Models — DreamerV3, 2023</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2310.16828" rel="noopener" target="_blank">TD-MPC2: Scalable, Robust World Models for Continuous Control — 2023</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<p>This direction is particularly relevant to research involving planning, spatial understanding, prediction, and general-purpose intelligence.</p>
+<div class="callout"><div class="callout-label"><i class="fa-solid fa-lightbulb"></i> What you should understand</div><p>Latent representations, environment dynamics, predictive models, model predictive control, imagination-based learning, and planning.</p></div>
+
+</section><h2 id="3-important-research-branches-beyond-the-main-timeline">3. Important research branches beyond the main timeline</h2>
+<p>The evolution described above is not a single linear progression. Several research communities developed in parallel, addressing different challenges.</p>
+<p>Once the foundations are clear, it is useful to explore these branches independently.</p>
+<section class="stage" id="a-exploration-and-intrinsic-motivation"><div class="stage-head"><span class="stage-num">A</span><div><h3>Exploration and intrinsic motivation</h3></div></div>
+<p>One of the central challenges in reinforcement learning is discovering useful behavior when rewards are sparse or difficult to obtain.</p>
+<p>How can an agent learn something meaningful when it rarely receives positive feedback?</p>
+<p>Research in exploration and intrinsic motivation investigates how agents can develop curiosity, discover unfamiliar states, and learn useful behaviors without relying entirely on externally provided rewards.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://arxiv.org/abs/1606.01868" rel="noopener" target="_blank">Unifying Count-Based Exploration and Intrinsic Motivation — 2016</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1705.05363" rel="noopener" target="_blank">Curiosity-Driven Exploration by Self-Supervised Prediction — 2017</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1707.01495" rel="noopener" target="_blank">Hindsight Experience Replay — 2017</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1810.12894" rel="noopener" target="_blank">Exploration by Random Network Distillation — 2018</a><span class="src">arXiv</span></li>
+</ul></div>
+
+</section><section class="stage" id="b-generalization-and-transfer-learning"><div class="stage-head"><span class="stage-num">B</span><div><h3>Generalization and transfer learning</h3></div></div>
+<p>An agent that performs well in its training environment is not necessarily capable of handling unfamiliar situations.</p>
+<p>This raises an important question: Can reinforcement learning systems develop knowledge that transfers to new environments and tasks?</p>
+<p>Research in this area investigates transferable representations, zero-shot generalization, goal-conditioned learning, and reusable skills.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://proceedings.mlr.press/v37/schaul15.html" rel="noopener" target="_blank">Universal Value Function Approximators — 2015</a><span class="src">PMLR</span></li>
+<li><a href="https://arxiv.org/abs/1606.05312" rel="noopener" target="_blank">Successor Features for Transfer in Reinforcement Learning — 2016</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1812.02341" rel="noopener" target="_blank">Quantifying Generalization in Reinforcement Learning — 2019</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1912.01588" rel="noopener" target="_blank">Benchmarking Zero-Shot Generalization in Deep Reinforcement Learning — 2019</a><span class="src">arXiv</span></li>
+</ul></div>
+
+</section><section class="stage" id="c-offline-reinforcement-learning"><div class="stage-head"><span class="stage-num">C</span><div><h3>Offline reinforcement learning</h3></div></div>
+<p>Traditional reinforcement learning usually involves interacting with an environment to collect experience.</p>
+<p>However, real-world interaction can be expensive, time-consuming, or impractical.</p>
+<p>Offline reinforcement learning attempts to learn decision-making policies from previously collected datasets without requiring additional online interaction during training.</p>
+<p>This is particularly interesting for robotics, autonomous systems, and other environments where collecting new experiences can be difficult.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://arxiv.org/abs/2005.01643" rel="noopener" target="_blank">Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems — 2020</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2006.04779" rel="noopener" target="_blank">Conservative Q-Learning for Offline Reinforcement Learning — 2020</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2110.06169" rel="noopener" target="_blank">Offline Reinforcement Learning with Implicit Q-Learning — 2021</a><span class="src">arXiv</span></li>
+</ul></div>
+
+</section><section class="stage" id="d-imitation-learning-and-inverse-reinforcement-learning"><div class="stage-head"><span class="stage-num">D</span><div><h3>Imitation learning and inverse reinforcement learning</h3></div></div>
+<p>Not every agent needs to discover every behavior independently.</p>
+<p>Sometimes, it is possible to learn from demonstrations provided by humans or other intelligent agents.</p>
+<p>Imitation learning investigates how an agent can reproduce demonstrated behavior.</p>
+<p>Inverse reinforcement learning takes this further by attempting to infer the underlying reward function or objectives that explain an expert's behavior.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://ai.stanford.edu/~ang/papers/icml00-irl.pdf" rel="noopener" target="_blank">Algorithms for Inverse Reinforcement Learning — 2000</a><span class="src">PDF</span></li>
+<li><a href="https://ai.stanford.edu/~ang/papers/icml04-apprentice.pdf" rel="noopener" target="_blank">Apprenticeship Learning via Inverse Reinforcement Learning — 2004</a><span class="src">PDF</span></li>
+<li><a href="https://arxiv.org/abs/1606.03476" rel="noopener" target="_blank">Generative Adversarial Imitation Learning — 2016</a><span class="src">arXiv</span></li>
+</ul></div>
+
+</section><section class="stage" id="e-multi-agent-reinforcement-learning"><div class="stage-head"><span class="stage-num">E</span><div><h3>Multi-agent reinforcement learning</h3></div></div>
+<p>What happens when multiple agents interact with one another?</p>
+<p>They may cooperate, compete, negotiate, communicate, or develop strategies that emerge from repeated interaction.</p>
+<p>Multi-agent reinforcement learning investigates these problems.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://arxiv.org/abs/1706.02275" rel="noopener" target="_blank">Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments — 2017</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1803.11485" rel="noopener" target="_blank">QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning — 2018</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1909.07528" rel="noopener" target="_blank">Emergent Tool Use from Multi-Agent Autocurricula — 2019</a><span class="src">arXiv</span></li>
+</ul></div>
+
+</section><section class="stage" id="f-robotics-and-embodied-intelligence"><div class="stage-head"><span class="stage-num">F</span><div><h3>Robotics and embodied intelligence</h3></div></div>
+<p>Reinforcement learning also provides a framework for learning physical behaviors.</p>
+<p>Robots can learn locomotion, grasping, object manipulation, navigation, and other tasks through interaction with simulated or real environments.</p>
+<p>This research connects reinforcement learning with computer vision, perception, control theory, and physical simulation.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ul class="papers">
+<li><a href="https://arxiv.org/abs/1504.00702" rel="noopener" target="_blank">End-to-End Training of Deep Visuomotor Policies — 2015</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1806.10293" rel="noopener" target="_blank">QT-Opt: Scalable Deep Reinforcement Learning for Vision-Based Robotic Manipulation — 2018</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/1808.00177" rel="noopener" target="_blank">Learning Dexterous In-Hand Manipulation — 2018</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2205.06175" rel="noopener" target="_blank">A Generalist Agent — Gato, 2022</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2307.15818" rel="noopener" target="_blank">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control — 2023</a><span class="src">arXiv</span></li>
+</ul></div>
+
+
+</section><h2 id="4-the-intersection-of-reinforcement-learning-and-large-language-models">4. The intersection of reinforcement learning and large language models</h2>
+<p>More recently, reinforcement learning has become an important part of research into large language models and reasoning systems.</p>
+<p>Language models are initially trained through large-scale next-token prediction. However, pretraining alone does not necessarily produce the desired behavior for instruction following, problem-solving, or multi-step reasoning.</p>
+<p>Researchers have therefore investigated different post-training methods that use human preferences, AI feedback, reward models, and verifiable outcomes.</p>
+<p>This has created several important research directions.</p>
+<h3 id="reinforcement-learning-from-human-feedback">Reinforcement Learning from Human Feedback</h3>
+<p>RLHF uses human preferences to guide model behavior.</p>
+<p>Instead of manually defining every desirable response, researchers can collect comparisons between model outputs, train a reward model, and optimize the language model to produce preferred responses.</p>
+<p>An important early paper is:</p>
+<p><a href="https://arxiv.org/abs/1706.03741" rel="noopener" target="_blank">Deep Reinforcement Learning from Human Preferences — 2017</a></p>
+<p>This was followed by:</p>
+<p><a href="https://arxiv.org/abs/2203.02155" rel="noopener" target="_blank">Training Language Models to Follow Instructions with Human Feedback — InstructGPT, 2022</a></p>
+<h3 id="direct-preference-optimization">Direct Preference Optimization</h3>
+<p>Direct Preference Optimization (DPO) introduced a different approach to preference-based language model training.</p>
+<p>It avoids the conventional separate reward-model-plus-RL optimization pipeline by directly optimizing a preference objective.</p>
+<p><a href="https://arxiv.org/abs/2305.18290" rel="noopener" target="_blank">Direct Preference Optimization: Your Language Model Is Secretly a Reward Model — 2023</a></p>
+<p>DPO is related to the broader preference-learning family, but it is not itself a conventional reinforcement learning algorithm.</p>
+<h3 id="reinforcement-learning-for-reasoning">Reinforcement learning for reasoning</h3>
+<p>An increasingly interesting direction is using reinforcement learning to improve mathematical reasoning, coding, and other tasks where outputs can be evaluated against verifiable results.</p>
+<div class="reading"><div class="reading-label"><i class="fa-solid fa-book-open"></i> Reading list</div><ol class="papers">
+<li><a href="https://arxiv.org/abs/2110.14168" rel="noopener" target="_blank">Training Verifiers to Solve Math Word Problems — 2021</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2305.20050" rel="noopener" target="_blank">Let's Verify Step by Step — 2023</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2402.03300" rel="noopener" target="_blank">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models — 2024</a><span class="src">arXiv</span></li>
+<li><a href="https://arxiv.org/abs/2501.12948" rel="noopener" target="_blank">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning — 2025</a><span class="src">arXiv</span></li>
+</ol></div>
+
+<p>DeepSeekMath introduced Group Relative Policy Optimization (GRPO), an approach that became particularly relevant to subsequent reasoning-model research.</p>
+<p>This area connects reinforcement learning with language modeling, search, verification, optimization, and multi-step problem-solving.</p>
+
+<h2 id="5-where-should-a-beginner-actually-start">5. Where should a beginner actually start?</h2>
+<p>One of the biggest mistakes when entering a research field is attempting to read every important paper immediately.</p>
+<p>Reinforcement learning has decades of research behind it. A modern paper may cite dozens of earlier works, and those works may introduce entirely different research directions.</p>
+<p>Reading every cited paper is neither necessary nor efficient.</p>
+<p>Instead, follow a structured reading process.</p>
+<div class="steps"><div class="step" id="step-1-understand-the-mathematical-foundations"><span class="step-num">1</span><div><h3>Understand the mathematical foundations</h3>
+<p>Start with Sutton and Barto's textbook.</p>
+<p>Focus on:</p>
+<ul>
+<li>Markov Decision Processes</li>
+<li>Bellman equations</li>
+<li>Dynamic programming</li>
+<li>Monte Carlo methods</li>
+<li>Temporal-Difference Learning</li>
+<li>SARSA and Q-Learning</li>
+<li>Policy gradients</li>
+</ul>
+<p>Your goal is to understand the problem formulations and the ideas behind the algorithms, not just memorize their names.</p>
+</div></div><div class="step" id="step-2-read-a-survey-paper"><span class="step-num">2</span><div><h3>Read a survey paper</h3>
+<p>Once you understand the fundamentals, find a survey paper covering the particular area you want to explore.</p>
+<p>Surveys are especially useful because they organize existing research into categories, explain the development of different approaches, compare algorithms, and identify unresolved problems.</p>
+<p>Instead of starting with 50 individual papers, a survey can give you a conceptual map of the field.</p>
+<p>Some useful surveys include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Research area</th>
+<th>Survey or review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classical RL</td>
+<td><a href="https://doi.org/10.1613/jair.301" rel="noopener" target="_blank">Reinforcement Learning: A Survey (1996)</a></td>
+</tr>
+<tr>
+<td>Deep RL</td>
+<td><a href="https://doi.org/10.1109/MSP.2017.2743240" rel="noopener" target="_blank">Deep Reinforcement Learning: A Brief Survey (2017)</a></td>
+</tr>
+<tr>
+<td>Deep RL, broader review</td>
+<td><a href="https://doi.org/10.1109/TNNLS.2022.3207346" rel="noopener" target="_blank">Deep Reinforcement Learning: A Survey (2024)</a></td>
+</tr>
+<tr>
+<td>Model-based RL</td>
+<td><a href="https://doi.org/10.1561/2200000086" rel="noopener" target="_blank">Model-Based Reinforcement Learning: A Survey (2023)</a></td>
+</tr>
+<tr>
+<td>Offline RL</td>
+<td><a href="https://doi.org/10.1109/TNNLS.2023.3250269" rel="noopener" target="_blank">A Survey on Offline Reinforcement Learning (2024)</a></td>
+</tr>
+<tr>
+<td>RL for reasoning models</td>
+<td><a href="https://arxiv.org/abs/2509.08827" rel="noopener" target="_blank">A Survey of Reinforcement Learning for Large Reasoning Models (2025)</a></td>
+</tr>
+</tbody>
+</table></div>
+</div></div><div class="step" id="step-3-identify-the-landmark-papers"><span class="step-num">3</span><div><h3>Identify the landmark papers</h3>
+<p>After reading a survey, identify the most influential papers in the particular research direction.</p>
+<p>Start with the papers that introduced major ideas or established widely used approaches.</p>
+<p>For example, if you are studying deep reinforcement learning, a reasonable sequence would be:</p>
+<div class="flow"><span>DQN</span><i class="fa-solid fa-arrow-right"></i><span>TRPO</span><i class="fa-solid fa-arrow-right"></i><span>A3C</span><i class="fa-solid fa-arrow-right"></i><span>PPO</span><i class="fa-solid fa-arrow-right"></i><span>SAC</span></div>
+<p>If you are studying world models:</p>
+<div class="flow"><span>World Models</span><i class="fa-solid fa-arrow-right"></i><span>PlaNet</span><i class="fa-solid fa-arrow-right"></i><span>Dreamer</span><i class="fa-solid fa-arrow-right"></i><span>DreamerV2</span><i class="fa-solid fa-arrow-right"></i><span>DreamerV3</span></div>
+<p>If you are studying reinforcement learning for reasoning:</p>
+<div class="flow"><span>RLHF</span><i class="fa-solid fa-arrow-right"></i><span>InstructGPT</span><i class="fa-solid fa-arrow-right"></i><span>DPO</span><i class="fa-solid fa-arrow-right"></i><span>DeepSeekMath</span><i class="fa-solid fa-arrow-right"></i><span>DeepSeek-R1</span></div>
+<p>This gives you a historical and conceptual progression rather than an unrelated collection of papers.</p>
+</div></div><div class="step" id="step-4-follow-the-citation-trail"><span class="step-num">4</span><div><h3>Follow the citation trail</h3>
+<p>Once you have identified an important paper, investigate its references and subsequent research.</p>
+<p>There are two directions to follow:</p>
+<div class="dirs"><div class="dir"><b>Backward citation tracing</b><p>Look at the references cited by the paper. This helps identify the foundational work and the research problems that motivated it.</p></div><div class="dir"><b>Forward citation tracing</b><p>Find newer papers that cite the original paper. This helps you understand how the original idea developed, how researchers improved it, and what limitations they discovered.</p></div></div>
+
+<p>Useful research discovery tools include:</p>
+<ul>
+<li><a href="https://scholar.google.com/" rel="noopener" target="_blank">Google Scholar</a> — Find papers and explore their citation counts.</li>
+<li><a href="https://www.semanticscholar.org/" rel="noopener" target="_blank">Semantic Scholar</a> — Discover related papers and citation relationships.</li>
+<li><a href="https://www.connectedpapers.com/" rel="noopener" target="_blank">Connected Papers</a> — Explore visual graphs of related research.</li>
+<li><a href="https://www.researchrabbit.ai/" rel="noopener" target="_blank">ResearchRabbit</a> — Build and explore collections of related papers.</li>
+<li><a href="https://openalex.org/" rel="noopener" target="_blank">OpenAlex</a> — Explore scholarly works, authors, and citation relationships.</li>
+</ul>
+<p>You do not need to read every paper in a citation graph. Read the papers that explain a concept, method, or limitation that is important to your understanding.</p>
+</div></div><div class="step" id="step-5-understand-what-changed-between-papers"><span class="step-num">5</span><div><h3>Understand what changed between papers</h3>
+<p>When reading two papers from the same research lineage, ask:</p>
+<ol>
+<li>What problem did the earlier paper attempt to solve?</li>
+<li>What limitation remained?</li>
+<li>What new idea did the next paper introduce?</li>
+<li>What assumptions did the new approach make?</li>
+<li>How did the experiments demonstrate an improvement?</li>
+<li>What limitations remain unresolved?</li>
+</ol>
+<p>These questions help transform paper reading into actual research understanding.</p>
+
+</div></div></div><h2 id="6-a-practical-research-roadmap">6. A practical research roadmap</h2>
+<p>A structured study plan can make the process considerably easier.</p>
+<p>Here is one possible six-month learning path.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Research focus</th>
+<th>Practical objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Month 1</td>
+<td>Mathematical foundations and classical RL</td>
+<td>Implement bandits, SARSA, and Q-Learning</td>
+</tr>
+<tr>
+<td>Month 2</td>
+<td>Deep reinforcement learning</td>
+<td>Implement DQN and PPO</td>
+</tr>
+<tr>
+<td>Month 3</td>
+<td>Policy optimization and planning</td>
+<td>Experiment with SAC and Monte Carlo Tree Search</td>
+</tr>
+<tr>
+<td>Month 4</td>
+<td>Model-based RL and world models</td>
+<td>Explore latent dynamics and Dreamer-style approaches</td>
+</tr>
+<tr>
+<td>Month 5</td>
+<td>Exploration, generalization, and offline RL</td>
+<td>Study curiosity, transfer learning, and Decision Transformers</td>
+</tr>
+<tr>
+<td>Month 6</td>
+<td>Foundation models and reasoning</td>
+<td>Understand RLHF, GRPO, and reasoning-model training</td>
+</tr>
+</tbody>
+</table></div>
+<p>You do not have to master every research branch within six months. The purpose is to establish a strong foundation and identify the areas that deserve deeper investigation.</p>
+<h3 id="recommended-learning-resources">Recommended learning resources</h3>
+<div class="dirs"><div class="dir"><b>Books</b><ul>
+<li><a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Reinforcement Learning: An Introduction — Sutton and Barto</a></li>
+<li><a href="https://sites.ualberta.ca/~szepesva/rlbook.html" rel="noopener" target="_blank">Algorithms for Reinforcement Learning — Csaba Szepesvári</a></li>
+</ul></div><div class="dir"><b>University courses</b><ul>
+<li><a href="https://www.davidsilver.uk/teaching/" rel="noopener" target="_blank">David Silver's Reinforcement Learning Course</a></li>
+<li><a href="https://rail.eecs.berkeley.edu/deeprlcourse/" rel="noopener" target="_blank">UC Berkeley CS285: Deep Reinforcement Learning</a></li>
+<li><a href="https://web.stanford.edu/class/cs234/" rel="noopener" target="_blank">Stanford CS234: Reinforcement Learning</a></li>
+</ul></div><div class="dir"><b>Practical resources</b><ul>
+<li><a href="https://spinningup.openai.com/" rel="noopener" target="_blank">OpenAI Spinning Up</a></li>
+<li><a href="https://huggingface.co/learn/deep-rl-course/unit0/introduction" rel="noopener" target="_blank">Hugging Face Deep Reinforcement Learning Course</a></li>
+</ul></div></div>
+
+
+
+
+
+
+<h2 id="7-choosing-a-research-direction">7. Choosing a research direction</h2>
+<p>After understanding the foundations, it becomes easier to identify which part of reinforcement learning deserves deeper investigation.</p>
+<p>Some major research directions include:</p>
+<div class="dirs"><div class="dir"><b>World models</b><p>How can an agent learn an internal representation of its environment and predict future outcomes?</p></div><div class="dir"><b>Planning and reasoning</b><p>How can an agent evaluate possible actions, plan over long horizons, and solve complex problems?</p></div><div class="dir"><b>Generalization and transfer learning</b><p>How can an agent apply knowledge acquired in one environment to unfamiliar environments and tasks?</p></div><div class="dir"><b>Exploration and intrinsic motivation</b><p>How can an agent discover useful information and develop new behaviors without relying entirely on external rewards?</p></div><div class="dir"><b>Hierarchical reinforcement learning</b><p>How can complex behavior be decomposed into reusable skills and higher-level decisions?</p></div><div class="dir"><b>Continual reinforcement learning</b><p>How can an agent continue learning over time without losing previously acquired capabilities?</p></div><div class="dir"><b>Embodied intelligence</b><p>How can an agent connect perception, spatial understanding, planning, and physical interaction?</p></div><div class="dir"><b>Reinforcement learning for foundation models</b><p>How can interaction, feedback, and reward optimization improve the capabilities of large language and multimodal models?</p></div></div>
+
+
+
+
+
+
+
+<p>These are not isolated areas. Many important research questions exist at their intersections.</p>
+<p>For example, combining world models with planning and generalization could help develop agents that learn more efficiently, predict unfamiliar situations, and transfer knowledge across different environments.</p>
+<p>Similarly, combining reinforcement learning with foundation models and embodied intelligence could enable systems to connect abstract reasoning with real-world actions.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Reinforcement learning is much more than a collection of algorithms. It is a broad research discipline concerned with how intelligent systems learn to make decisions, improve through experience, and operate in uncertain environments.</p>
+<p>Its development spans mathematical foundations, classical learning algorithms, deep neural networks, planning, self-play, world models, robotics, and modern foundation models.</p>
+<p>For anyone entering the field, the most effective approach is to build understanding progressively:</p>
+<blockquote class="pull">Learn the mathematics → Understand classical RL → Study deep RL → Explore planning and world models → Investigate generalization and embodied intelligence → Study reinforcement learning in foundation models.</blockquote>
+<p>Most importantly, do not approach research as a checklist of papers to finish.</p>
+<p>Approach it as a connected body of knowledge. Understand why a particular paper was written, which problem it addressed, what ideas it introduced, and how subsequent research built upon those ideas.</p>
+<p>That is how you move from simply reading reinforcement learning papers to understanding the research landscape and eventually identifying questions worth investigating yourself.</p>
+<p><em>The field continues to evolve, and this roadmap is intended as a starting point rather than an exhaustive or definitive bibliography.</em></p>
+    <div class="article-end">
+      <a class="btn" href="../index.html#articles"><i class="fa-solid fa-arrow-left"></i> Back to all articles</a>
+      <a class="btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+    </div>
+  </article>
+</div>
+
+<footer>&copy; <span id="year"></span> Jay Suthar &middot; <a href="../index.html">Back to homepage</a></footer>
+<script>
+  function setIcon() { document.getElementById('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+  function toggleTheme() {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+    setIcon();
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  setIcon();
+
+  // Reading progress bar
+  var bar = document.getElementById('progress');
+  function prog() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', prog, { passive: true }); prog();
+
+  // Collapse the contents on small screens; highlight the current section
+  var det = document.getElementById('tocDetails');
+  if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open');
+  det.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.matchMedia('(max-width: 1000px)').matches) det.removeAttribute('open'); });
+  });
+  var links = {}; det.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article h2[id], .article section.stage[id]'));
+  function spy() {
+    var cur = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) cur = h; });
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', !!cur && cur.id === k); });
+  }
+  document.addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
